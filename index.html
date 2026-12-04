@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Relevnt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f1ea; --ink:#1d1a17; --muted:#6f675e; --card:#fffdf9; --line:#ece4d8;
+  --accent:#ff5a36; --accent2:#2b59ff; --ok:#1f9d63;
+  --hook:#ff5a36; --reveal:#f5a524; --transition:#2b59ff; --payoff:#1f9d63; --process:#8a5cf6;
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#efe8de;color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+input,textarea,select{font:inherit;color:inherit}
+h1,h2,h3,.disp{font-family:"Bricolage Grotesque",Inter,sans-serif;letter-spacing:-.02em}
+.ico{flex:none;display:block}
+
+/* phone frame on wide screens: iPhone 15 Pro, 393 x 852 pt, Dynamic Island 126 x 37 */
+.frame{min-height:100vh;display:flex;align-items:center;justify-content:center}
+.phone{width:100%;max-width:393px;background:var(--bg);position:relative;min-height:100vh}
+@media(min-width:640px){
+  .frame{padding:28px 16px}
+  .phone{min-height:0;height:852px;max-height:calc(100vh - 56px);border-radius:55px;overflow:hidden;box-shadow:0 40px 90px rgba(40,25,10,.35),0 0 0 10px #171411,0 0 0 12px #3a332d}
+  .phone::before{content:"";position:absolute;top:11px;left:50%;transform:translateX(-50%);width:126px;height:37px;background:#171411;border-radius:20px;z-index:50}
+  .scroll{padding-top:59px!important}
+  .ob{padding-top:70px!important}
+  .bar{position:absolute!important}
+}
+.scroll{height:100%;overflow-y:auto;padding:18px 16px 120px;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;gap:8px}
+.logo{font-family:"Bricolage Grotesque";font-weight:800;font-size:26px;letter-spacing:-.04em}
+.logo span{color:var(--accent)}
+.back{display:flex;align-items:center;gap:6px;font-weight:600;color:var(--muted);padding:6px 0}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:5px 11px;border-radius:99px;background:#fff;white-space:nowrap}
+.pill.hot{background:#e3f7ec;color:#137a4a}
+.live{width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
+.chips{display:flex;gap:6px;margin:0 -16px 14px;padding:0 16px;overflow-x:auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;padding:9px 14px;border-radius:99px;font-size:14px;font-weight:600;background:#fff;color:var(--muted)}
+.chips button.on{background:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tcard{background:var(--card);border-radius:var(--r);overflow:hidden;text-align:left;display:flex;flex-direction:column;transition:transform .15s;box-shadow:0 2px 10px rgba(60,40,20,.06)}
+.tcard:active{transform:scale(.97)}
+.thumb{aspect-ratio:9/14;position:relative;overflow:hidden;color:#fff}
+.thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,0) 35%,rgba(0,0,0,0) 60%,rgba(0,0,0,.45))}
+.thumb .seg{position:absolute;left:8px;right:8px;top:8px;display:flex;gap:3px;z-index:2}
+.thumb .seg i{height:3px;border-radius:2px;background:rgba(255,255,255,.45);overflow:hidden;position:relative}
+.thumb .seg i b{position:absolute;left:0;top:0;bottom:0;width:0;background:#fff}
+.thumb .tag{position:absolute;top:18px;left:8px;background:rgba(0,0,0,.4);font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px;z-index:2}
+.thumb .bt{position:absolute;top:44px;left:8px;right:8px;font-size:11px;font-weight:600;opacity:.92;z-index:2}
+.thumb .rc{position:absolute;left:8px;right:8px;top:40%;text-align:center;z-index:2}
+.thumb .rc span{display:inline;background:#fff;color:#111;font-weight:800;font-family:"Bricolage Grotesque";font-size:14px;line-height:1.55;padding:2px 6px;border-radius:5px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.thumb .shot{position:absolute;left:10px;right:10px;bottom:10px;font-size:11.5px;line-height:1.3;z-index:2;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 1px 4px rgba(0,0,0,.4)}
+.tmeta{padding:10px 12px 12px}
+.tmeta b{display:block;font-family:"Bricolage Grotesque";font-size:16px;line-height:1.2;margin-bottom:4px}
+.tmeta .up{color:var(--ok);font-weight:700;font-size:13px}
+.tmeta .sub{color:var(--muted);font-size:12.5px}
+.upload{margin-top:22px;background:var(--ink);color:#fff;border-radius:var(--r);padding:18px;display:flex;gap:14px;align-items:center;text-align:left;width:100%}
+.upload .ic{width:46px;height:46px;border-radius:14px;background:var(--accent);display:flex;align-items:center;justify-content:center;flex:none}
+.upload b{font-family:"Bricolage Grotesque";font-size:17px;display:block}
+.upload span{opacity:.75;font-size:14px}
+.hero{margin-bottom:16px}
+.hero h1{font-size:30px;line-height:1.05;margin:6px 0 8px}
+.hero p{color:var(--muted);font-size:16px}
+.tl{display:flex;height:38px;border-radius:12px;overflow:hidden;margin:16px 0 6px;gap:2px}
+.tl div{display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:700;min-width:0;overflow:hidden;white-space:nowrap}
+.tlx{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-bottom:18px}
+.ev{background:var(--card);border-radius:16px;padding:14px;margin-bottom:10px;display:grid;grid-template-columns:34px 1fr;gap:12px}
+.ev .n{width:34px;height:34px;border-radius:11px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-family:"Bricolage Grotesque"}
+.ev h3{font-size:17px;display:flex;justify-content:space-between;gap:8px}
+.ev h3 em{font-style:normal;font-family:Inter;font-size:13px;color:var(--muted);font-weight:500}
+.ev .ty{font-size:13px;font-weight:700}
+.ev p{font-size:14.5px;color:var(--muted);margin-top:4px;display:flex;gap:6px}
+.ev p .ico{margin-top:3px}
+.ev .ost{margin-top:8px;font-size:14px;background:var(--bg);border-radius:10px;padding:7px 10px}
+.why{background:#fff1e8;border-radius:16px;padding:14px;margin-bottom:16px;font-size:15px}
+.why b{font-family:"Bricolage Grotesque"}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%);display:flex;justify-content:center;z-index:5}
+.bar .in{max-width:361px;width:100%;display:flex;gap:10px}
+.btn{flex:1;height:54px;border-radius:16px;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn.pri{background:var(--accent);color:#fff;box-shadow:0 6px 20px rgba(255,90,54,.35)}
+.btn.sec{background:#fff;flex:0 0 auto;padding:0 18px}
+.btn.sm{height:46px;font-size:14px;border-radius:13px}
+.btn:disabled{opacity:.45}
+.ghost{color:var(--accent2);font-weight:600;font-size:15px;padding:8px 0;display:inline-flex;align-items:center;gap:6px}
+.steps{display:flex;gap:6px;margin:0 -16px 14px;padding:0 16px;overflow-x:auto;scrollbar-width:none}
+.steps::-webkit-scrollbar{display:none}
+.steps button{flex:none;padding:8px 12px;border-radius:99px;font-size:14px;font-weight:600;background:#fff;display:flex;align-items:center;gap:6px}
+.steps button.on{background:var(--ink);color:#fff}
+.steps button .dot{width:7px;height:7px;border-radius:50%;background:var(--line)}
+.steps button.done .dot{background:var(--ok)}
+.stage{position:relative;aspect-ratio:9/16;max-height:52vh;margin:0 auto;border-radius:22px;overflow:hidden;background:#111}
+.stage video,.stage canvas{width:100%;height:100%;object-fit:cover;display:block}
+.stage .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;padding:24px;gap:10px}
+.stage .ph b{font-family:"Bricolage Grotesque";font-size:20px}
+.stage .ph span{opacity:.8;font-size:14.5px}
+.ovl{position:absolute;left:8%;right:8%;text-align:center;pointer-events:none}
+.ovl span{display:inline;background:#fff;color:#111;font-weight:800;font-family:"Bricolage Grotesque";font-size:20px;line-height:1.5;padding:3px 8px;border-radius:6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.ovl.top{top:12%}.ovl.mid{top:44%}.ovl.bot{bottom:14%}
+.timer{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;font-weight:700;padding:4px 9px;border-radius:99px}
+.field{margin-top:14px}
+.field label{display:block;font-size:14px;font-weight:600;color:var(--muted);margin-bottom:6px}
+.field input[type=text],.field textarea{width:100%;background:#fff;border:0;border-radius:12px;padding:12px 13px;outline:0;font-size:16px}
+.field input:focus,.field textarea:focus{box-shadow:0 0 0 2px var(--ink)}
+.row{display:flex;gap:8px}
+.seg3{display:flex;background:#fff;border-radius:12px;padding:3px}
+.seg3 button{flex:1;padding:8px;border-radius:9px;font-size:14px;font-weight:600;color:var(--muted)}
+.seg3 button.on{background:var(--ink);color:#fff}
+.tip{display:flex;gap:10px;margin-top:12px;font-size:14.5px;background:#fff;border-radius:12px;padding:10px 12px}
+.tip .ico{margin-top:2px;color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.hide{display:none!important}
+.sheet{position:absolute;inset:0;background:rgba(20,16,12,.5);display:flex;align-items:flex-end;justify-content:center;z-index:20}
+.sheet .box{background:var(--bg);width:100%;border-radius:24px 24px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom))}
+.sheet h3{font-size:20px;margin-bottom:6px}
+.sheet p{color:var(--muted);font-size:15px}
+.prog{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:16px 0 8px}
+.prog i{display:block;height:100%;background:var(--accent);width:0;transition:width .2s}
+.spin{width:22px;height:22px;border:3px solid rgba(0,0,0,.12);border-top-color:var(--accent);border-radius:50%;animation:sp .8s linear infinite;flex:none}
+@keyframes sp{to{transform:rotate(360deg)}}
+.thumb .vid{position:absolute;inset:0;z-index:1;background:#000;pointer-events:none}
+.thumb .vid iframe{position:absolute;top:50%;left:50%;width:100%;height:178%;transform:translate(-50%,-50%);border:0}
+.thumb.has-vid .rc,.thumb.has-vid .shot,.thumb.has-vid .bt,.thumb.has-vid .seg{display:none}
+.thumb .real{position:absolute;left:8px;bottom:8px;z-index:2;background:rgba(0,0,0,.5);font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px}
+.toast{position:absolute;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:30;max-width:90%;text-align:center}
+.out video{width:100%;border-radius:20px;background:#000;aspect-ratio:9/16;max-height:52vh;object-fit:contain}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+.capbox{margin-top:14px;background:#fff;border-radius:16px;padding:14px}
+.capbox .h{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.capbox .h b{font-family:"Bricolage Grotesque";font-size:16px}
+.capbox textarea{width:100%;border:0;outline:0;background:var(--bg);border-radius:10px;padding:10px;font-size:14.5px;min-height:90px}
+
+/* onboarding: Relevnt's own cream + orange, no gradient */
+.ob{min-height:100%;display:flex;flex-direction:column;padding:40px 24px 32px;background:var(--bg);color:var(--ink);position:absolute;inset:0;overflow-y:auto}
+.ob .art{flex:1;display:flex;align-items:center;justify-content:center;min-height:180px;margin-bottom:20px}
+.ob .art svg{width:100%;max-width:300px;height:auto}
+.ob h1{font-size:36px;line-height:1.02;margin-bottom:12px}
+.ob p{font-size:18px;color:var(--muted);margin-bottom:22px}
+.ob .dots{display:flex;gap:6px;margin-bottom:18px}
+.ob .dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.ob .dots i.on{background:var(--accent);width:22px;border-radius:99px}
+.ob .btn{flex:none;width:100%;background:var(--accent);color:#fff;box-shadow:0 6px 20px rgba(255,90,54,.3);border-radius:99px}
+.ob input{width:100%;background:#fff;border:0;outline:0;border-radius:14px;padding:14px;font-size:17px;font-weight:600;margin-bottom:14px}
+.ob input:focus{box-shadow:0 0 0 2px var(--ink)}
+.ob small{display:block;color:var(--muted);font-size:14px;margin-bottom:8px}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:22px}
+.cats button{background:#fff;border-radius:14px;padding:13px 12px;font-weight:600;font-size:15px;text-align:left;display:flex;gap:8px;align-items:center;justify-content:space-between}
+.cats button.on{background:var(--ink);color:#fff}
+
+/* bottom nav */
+.nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;padding:0 16px calc(10px + env(safe-area-inset-bottom));z-index:5;pointer-events:none}
+.nav .in{pointer-events:auto;display:flex;background:var(--ink);border-radius:20px;padding:6px;width:100%;max-width:361px}
+.nav button{flex:1;color:rgba(255,255,255,.62);padding:9px 0;border-radius:15px;font-size:12px;font-weight:600;display:flex;flex-direction:column;gap:3px;align-items:center}
+.nav button.on{background:var(--accent);color:#fff}
+@media(min-width:640px){.nav{position:absolute}}
+
+.draft{background:#fff;border-radius:16px;padding:12px;margin-bottom:10px;display:flex;gap:12px;align-items:center;text-align:left;width:100%}
+.draft .ic{width:48px;height:64px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;flex:none}
+.draft b{font-family:"Bricolage Grotesque";display:block;font-size:16px}
+.draft span{color:var(--muted);font-size:13px}
+.badge{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 7px;border-radius:99px;margin-left:4px}
+.badge.ex{background:#e3f7ec;color:#137a4a}.badge.dr{background:var(--bg);color:var(--muted)}
+.empty{text-align:center;color:var(--muted);padding:40px 20px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.stat{background:#fff;border-radius:16px;padding:14px;flex:1}
+.stat b{font-family:"Bricolage Grotesque";font-size:26px;display:block;line-height:1}
+.stat span{font-size:13px;color:var(--muted)}
+.story{position:relative;aspect-ratio:9/16;max-height:48vh;margin:0 auto 14px;border-radius:22px;overflow:hidden}
+.story canvas{width:100%;height:100%;display:block}
+.story .lbl{position:absolute;left:10px;top:10px;background:rgba(0,0,0,.5);color:#fff;font-size:12px;font-weight:700;padding:4px 9px;border-radius:99px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="frame"><div class="phone" id="phone"><div class="scroll" id="app"></div></div></div>
+<input type="file" id="fCam" accept="video/*" capture="user" class="hide">
+<input type="file" id="fLib" accept="video/*" class="hide">
+<input type="file" id="fReel" accept="video/*" class="hide">
+<canvas id="cv" width="720" height="1280" class="hide"></canvas>
+
+<script>
+/* ============ ICONS (line icons, replace every emoji in the UI) ============ */
+const IC = {
+  trending:'<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>',
+  film:'<rect x="2" y="2" width="20" height="20" rx="2.2"/><path d="M7 2v20M17 2v20M2 12h20M2 7h5M2 17h5M17 17h5M17 7h5"/>',
+  store:'<path d="M3 9l1.5-5h15L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v8h14v-8"/><path d="M10 20v-5h4v5"/>',
+  camera:'<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/>',
+  image:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/>',
+  shuffle:'<path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22"/><path d="m18 2 4 4-4 4"/><path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2"/><path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8"/><path d="m18 14 4 4-4 4"/>',
+  sparkles:'<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
+  check:'<polyline points="20 6 9 17 4 12"/>',
+  download:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>',
+  upload:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>',
+  copy:'<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+  left:'<path d="M19 12H5M12 19l-7-7 7-7"/>',
+  right:'<path d="M5 12h14M12 5l7 7-7 7"/>',
+  home:'<path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  edit:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+  video:'<path d="m22 8-6 4 6 4V8z"/><rect x="2" y="6" width="14" height="12" rx="2"/>',
+  msg:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+  info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',
+  chev:'<path d="m9 18 6-6-6-6"/>'
+};
+const icon=(n,s=18)=>`<svg class="ico" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]||""}</svg>`;
+
+/* ============ DATA ============ */
+const TYPES = {hook:"Hook",process:"Process",reveal:"Reveal",transition:"Transition",payoff:"Payoff"};
+const TCOL = {hook:"var(--hook)",process:"var(--process)",reveal:"var(--reveal)",transition:"var(--transition)",payoff:"var(--payoff)"};
+const TCOLHEX = {hook:"#ff5a36",process:"#8a5cf6",reveal:"#f5a524",transition:"#2b59ff",payoff:"#1f9d63"};
+const CATS = [["food","Food & drink"],["retail","Retail"],["beauty","Beauty & salon"],["fitness","Fitness"],["services","Local services"],["other","Something else"]];
+const catName = k => (CATS.find(c=>c[0]===k)||[,""])[1];
+
+const TRENDS = [
+  {id:"ditl", query:"day in the life small business owner", title:"Day in the life, fast cuts", bg:"linear-gradient(160deg,#ff8a5b,#ff3d6e)", cats:["food","retail","beauty","fitness","services","other"],
+   growth:"+212% this week", uses:"18.4k Reels", why:"Quick 2-second cuts keep people watching, and the early start gives it a story. It works for any business where people get to see the work behind the counter.",
+   events:[
+    {name:"Doors unlock", type:"hook", dur:1.6, shot:"Close-up of keys in the door or lights flicking on. Film it in one take.", text:"5am at {biz} ☕"},
+    {name:"First batch", type:"process", dur:2.2, shot:"Hands working: kneading, pouring, setting up. Keep the phone still.", text:"first thing: the dough"},
+    {name:"The chaos", type:"transition", dur:2.0, shot:"Quick pan across the busy counter or kitchen. Move fast.", text:"8am rush"},
+    {name:"Hero product", type:"reveal", dur:2.4, shot:"Slow push-in on your best item. Use window light if you can.", text:"worth it."},
+    {name:"Wave goodbye", type:"payoff", dur:1.8, shot:"You or a teammate smiling and waving at the camera.", text:"come say hi 👋"}
+   ]},
+  {id:"pov", query:"POV you finally tried", title:"POV: you finally tried it", bg:"linear-gradient(160deg,#ffcf5c,#ff8f3d)", cats:["food","retail","beauty"],
+   growth:"+148% this week", uses:"9.7k Reels", why:"Point-of-view framing puts the viewer in the customer's seat. Food and retail accounts are using it to turn followers into first-time visitors.",
+   events:[
+    {name:"Walk up", type:"hook", dur:2.0, shot:"Film from chest height while walking toward your storefront.", text:"POV: you finally tried {biz}"},
+    {name:"The order", type:"process", dur:2.0, shot:"A hand points at the menu or case. Keep the camera in first person.", text:"\"one of everything pls\""},
+    {name:"Handoff", type:"transition", dur:1.6, shot:"The item gets passed toward the lens.", text:""},
+    {name:"First bite", type:"reveal", dur:2.6, shot:"Close-up of the bite or pull-apart. Let it be messy.", text:"oh. OH."},
+    {name:"Verdict", type:"payoff", dur:1.8, shot:"Thumbs up, or the empty plate.", text:"10/10 coming back"}
+   ]},
+  {id:"asmr", query:"satisfying process small business", title:"Satisfying process reveal", bg:"linear-gradient(160deg,#7f8cff,#b46cff)", cats:["food","beauty","services","other"],
+   growth:"+96% this week", uses:"31k Reels", why:"Satisfying close-ups get watched again and again, and replays push a Reel to more people. There's no talking, so it's easy for shy teams.",
+   events:[
+    {name:"Flash the end", type:"hook", dur:1.0, shot:"A 1-second shot of the finished product. Show the ending first.", text:"wait for it"},
+    {name:"Raw ingredients", type:"process", dur:2.0, shot:"Top-down shot of the ingredients laid out neatly.", text:""},
+    {name:"The satisfying part", type:"process", dur:3.0, shot:"Extreme close-up: icing, slicing, pouring. Stay steady.", text:""},
+    {name:"Transformation", type:"transition", dur:2.0, shot:"Match the angle of the last shot, then cut to the finished piece.", text:""},
+    {name:"Full reveal", type:"payoff", dur:2.2, shot:"Pull back to show the whole thing, with your logo or storefront behind it.", text:"made fresh daily at {biz}"}
+   ]},
+  {id:"wish", query:"things customers don't know", title:"Things customers don't know", bg:"linear-gradient(160deg,#33c48d,#1d8a9e)", cats:["food","retail","beauty","fitness","services","other"],
+   growth:"+74% this week", uses:"6.2k Reels", why:"\"Secret\" insider tips get saved and shared. You talk to the camera with quick cutaways, so it needs very little editing.",
+   events:[
+    {name:"Lean in", type:"hook", dur:2.0, shot:"Talk to the camera, lean in close, act like you're telling a secret.", text:"things {biz} customers don't know 🤫"},
+    {name:"Secret #1", type:"reveal", dur:2.6, shot:"Point at or show the first tip, like an off-menu item.", text:"1. ask for it warm"},
+    {name:"Secret #2", type:"reveal", dur:2.6, shot:"Next tip. Change the angle so it feels fresh.", text:"2. the 4pm deal"},
+    {name:"Secret #3", type:"reveal", dur:2.6, shot:"The best tip goes last.", text:"3. we save the corner pieces"},
+    {name:"Call to action", type:"payoff", dur:1.8, shot:"Back to the camera, wink or point.", text:"you didn't hear it from me"}
+   ]},
+  {id:"before", query:"before and after transformation small business", title:"Before → after", bg:"linear-gradient(160deg,#ff6ea8,#8a5cf6)", cats:["beauty","services","fitness","retail"],
+   growth:"+61% this week", uses:"22k Reels", why:"The transformation is the whole payoff, so viewers stay to the end. Salons, cleaners and trainers use it to show results instead of claiming them.",
+   events:[
+    {name:"The before", type:"hook", dur:2.0, shot:"Hold on the \"before\" for a full two seconds. Don't rush it.", text:"we were asked to fix this…"},
+    {name:"Getting to work", type:"process", dur:2.4, shot:"Hands-on close-ups of the work. Three quick clips if you can.", text:""},
+    {name:"The cover", type:"transition", dur:1.2, shot:"A hand covers the lens, or you spin the camera. Cut on the motion.", text:""},
+    {name:"The after", type:"reveal", dur:2.6, shot:"Same angle as the before. Slow reveal.", text:"…and now"},
+    {name:"Book it", type:"payoff", dur:1.8, shot:"Smile at the camera, or show the result one more time.", text:"link in bio to book"}
+   ]},
+  {id:"q", query:"replying to comments small business", title:"Answering your comments", bg:"linear-gradient(160deg,#36c2ff,#2b59ff)", cats:["food","retail","beauty","fitness","services","other"],
+   growth:"+44% this week", uses:"12k Reels", why:"Replying to a real comment makes the Reel feel like a conversation, and comments drive the algorithm. It's a talking-head format, so there's nothing to stage.",
+   events:[
+    {name:"Read the comment", type:"hook", dur:2.2, shot:"Hold your phone up or screenshot the comment on screen. Read it out loud.", text:"\"is it really worth the price?\""},
+    {name:"Honest answer", type:"process", dur:3.0, shot:"Talk to the camera. One take, no script, keep it under 3 seconds.", text:"ok, fair question"},
+    {name:"Show the proof", type:"reveal", dur:2.4, shot:"Cut to the product, the process, or the receipt.", text:""},
+    {name:"Mic drop", type:"payoff", dur:1.6, shot:"Shrug, wink, or just stop talking and stare.", text:"come find out"}
+   ]}
+];
+
+/* ============ STATE ============ */
+const MIN_SAVED_PER_REEL = 25; // estimate: finding a trend + planning shots + editing by hand, per Reel
+const S = {view:"onboard", obStep:0, tab:"trends", cat:null, biz:"", bizCats:[], proj:null, idx:0, sample:null, downloads:null, drafts:[], made:0, seeded:false, lastExport:null};
+let saved=null;
+try{
+  saved=JSON.parse(localStorage.getItem("relevnt.v2")||"null");
+  if(saved){
+    Object.assign(S,{biz:saved.biz||"",bizCats:saved.bizCats||(saved.bizCat?[saved.bizCat]:[]),drafts:saved.drafts||[],made:saved.made||0,seeded:!!saved.seeded});
+    if(saved.onboarded) S.view="home";
+  }
+}catch(e){}
+function persist(){ try{ localStorage.setItem("relevnt.v2",JSON.stringify({biz:S.biz,bizCats:S.bizCats,drafts:S.drafts,made:S.made,seeded:S.seeded,onboarded:S.view!=="onboard"})); }catch(e){} }
+
+/* Sample Reels so My Reels is never empty during a demo */
+function seedSamples(){
+  const pick=[["pov",true,2],["before",true,5],["ditl",false,1]];
+  pick.forEach(([id,exp,daysAgo],n)=>{
+    const t=TRENDS.find(x=>x.id===id); if(!t) return;
+    S.drafts.push({id:Date.now()-daysAgo*864e5-n, title:t.title, source:t.id, bg:t.bg, why:t.why, caption:"", sample:true, exported:exp,
+      events:t.events.map(e=>({name:e.name,type:e.type,dur:e.dur,shot:e.shot,text:e.text.replaceAll("{biz}",S.biz.trim()||"our shop"),pos:"top",demo:true}))});
+    if(exp) S.made++;
+  });
+  S.seeded=true; persist();
+}
+if(!S.seeded && !S.drafts.length && S.view==="home") seedSamples();
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const bizName = () => S.biz.trim() || "our shop";
+const fill = t => (t||"").replaceAll("{biz}", bizName());
+const sum = evs => evs.reduce((a,e)=>a+e.dur,0);
+function toast(m,ms=2600){const t=document.createElement("div");t.className="toast";t.textContent=m;$("#phone").appendChild(t);setTimeout(()=>t.remove(),ms)}
+function fmtUses(s){ const m=String(s||"").match(/([\d.]+)\s*k\s+views/i); if(!m) return s||""; const n=parseFloat(m[1])*1e3; return (n>=1e6?(n/1e6).toFixed(1)+"M":Math.round(n/1e3)+"k")+" views analysed"; }
+function fmtSaved(min){ if(!min) return "0 min"; return min<60?min+" min":(Math.round(min/6)/10)+"h"; }
+
+(async()=>{ try{ if(window.claude){ S.sample = await claude.use("sample"); S.downloads = await claude.use("downloads"); render(); } }catch(e){} })();
+
+/* ============ LIVE FEED (trends.json written by the Trend Radar pipeline) ============ */
+const PLAT = {instagram:["◎","Instagram Reels","#e1306c"],tiktok:["♪","TikTok","#111"],youtube:["▶","YouTube Shorts","#ff0033"]};
+const PLAT_ORDER = ["instagram","tiktok","youtube"]; // one fixed order everywhere
+S.feed = null; // {updatedAt, sources, clustering}
+(async()=>{
+  try{
+    const r=await fetch("trends.json",{cache:"no-store"}); if(!r.ok) return;
+    const j=await r.json(); if(!Array.isArray(j.trends)||!j.trends.length) return;
+    TRENDS.length=0; j.trends.forEach(t=>TRENDS.push(t));
+    S.feed={updatedAt:j.updatedAt,sources:j.sources||{},clustering:j.clustering};
+    if(S.view==="home") render();
+  }catch(e){}
+})();
+function ago(iso){ const m=Math.round((Date.now()-new Date(iso))/6e4); if(m<60) return m+"m"; const h=Math.round(m/60); if(h<48) return h+"h"; return Math.round(h/24)+"d"; }
+function freshness(){
+  if(!S.feed) return "Sample feed";
+  const h=(Date.now()-new Date(S.feed.updatedAt))/36e5;
+  return h<48 ? `Updated ${ago(S.feed.updatedAt)} ago` : "This week's trends";
+}
+function platBadges(list){ return PLAT_ORDER.filter(p=>(list||[]).includes(p)).map(p=>`<i title="${PLAT[p][1]}" style="display:inline-flex;width:18px;height:18px;border-radius:6px;background:${PLAT[p][2]};color:#fff;font-size:11px;align-items:center;justify-content:center;font-style:normal">${PLAT[p][0]}</i>`).join(""); }
+
+function startProject(src){
+  S.proj = {id:Date.now(), title:src.title, why:src.why, bg:src.bg||"", source:src.id||"upload", caption:"", platforms:src.platforms||[], sources:src.sources||[], query:src.query||src.title,
+    events:src.events.map((e,i)=>({...e, id:i, text:fill(e.text), pos:e.pos||"top", clip:null, url:null, off:0, clipDur:0, demo:false}))};
+  S.idx=0; go("breakdown");
+}
+function go(v){ stopStory(); S.view=v; render(); const a=$("#app"); if(a) a.scrollTop=0; }
+
+/* ============ RENDER ============ */
+function render(){
+  const a=$("#app"); stopStory();
+  const V={onboard:onboardV, home:homeV, breakdown:breakdownV, edit:editV, export:exportV};
+  a.innerHTML = V[S.view]();
+  bind();
+}
+
+/* onboarding illustrations, drawn in Relevnt's own palette */
+const ART = [
+  `<svg viewBox="0 0 300 220"><g transform="rotate(-8 70 120)"><rect x="30" y="40" width="80" height="140" rx="14" fill="#2b59ff"/><rect x="42" y="120" width="56" height="10" rx="5" fill="#fff" opacity=".9"/></g>
+   <rect x="110" y="24" width="84" height="150" rx="14" fill="#ff5a36"/><rect x="122" y="110" width="60" height="12" rx="6" fill="#fff"/><rect x="132" y="128" width="40" height="8" rx="4" fill="#fff" opacity=".7"/>
+   <g transform="rotate(8 230 120)"><rect x="194" y="40" width="80" height="140" rx="14" fill="#1f9d63"/><rect x="206" y="120" width="56" height="10" rx="5" fill="#fff" opacity=".9"/></g>
+   <polyline points="40 200 110 168 160 182 262 120" fill="none" stroke="#1d1a17" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><polyline points="236 116 264 118 260 146" fill="none" stroke="#1d1a17" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  `<svg viewBox="0 0 300 220" font-family="Inter,sans-serif" font-weight="700" font-size="14" fill="#fff">
+   ${[["Hook","#ff5a36",70],["Process","#8a5cf6",120],["Transition","#2b59ff",100],["Reveal","#f5a524",130],["Payoff","#1f9d63",90]].map(([l,c,w],i)=>`<rect x="${30+i*6}" y="${18+i*38}" width="${w+110}" height="30" rx="10" fill="${c}"/><text x="${44+i*6}" y="${38+i*38}">${l}</text>`).join("")}</svg>`,
+  `<svg viewBox="0 0 300 220"><rect x="60" y="80" width="180" height="120" rx="8" fill="#fffdf9"/><rect x="60" y="80" width="180" height="120" rx="8" fill="none" stroke="#ece4d8" stroke-width="3"/>
+   ${[0,1,2,3,4,5].map(i=>`<path d="M${50+i*33.3} 50 h33.3 v34 a16.6 16.6 0 0 1 -33.3 0z" fill="${i%2?"#fff":"#ff5a36"}"/>`).join("")}
+   <rect x="46" y="38" width="208" height="16" rx="6" fill="#1d1a17"/><rect x="128" y="130" width="44" height="70" rx="4" fill="#2b59ff"/><rect x="78" y="118" width="38" height="34" rx="4" fill="#f5a524"/><rect x="184" y="118" width="38" height="34" rx="4" fill="#f5a524"/></svg>`
+];
+function onboardV(){
+  const steps=[
+    `<h1>Trends, already figured out.</h1><p>Relevnt watches Reels, TikTok and Shorts so you don't have to, and shows you the formats rising right now.</p>`,
+    `<h1>Every Reel, broken into beats.</h1><p>Hook, process, reveal, payoff. We tell you exactly what to film for each one, and for how long.</p>`,
+    `<h1>Who are you making Reels for?</h1><input id="obBiz" placeholder="Business name" value="${esc(S.biz)}"><small>Pick every category that fits.</small><div class="cats">${CATS.map(([k,l])=>`<button data-cat="${k}" class="${S.bizCats.includes(k)?"on":""}" aria-pressed="${S.bizCats.includes(k)}">${l}${S.bizCats.includes(k)?icon("check",16):""}</button>`).join("")}</div>`
+  ];
+  return `<div class="ob"><div class="art">${ART[S.obStep]}</div>${steps[S.obStep]}<div class="dots">${steps.map((_,i)=>`<i class="${i===S.obStep?"on":""}"></i>`).join("")}</div>
+    <button class="btn" id="obNext">${S.obStep<2?"Next":"Show me what's trending"}</button></div>`;
+}
+
+function trendList(){
+  if(S.cat) return TRENDS.filter(t=>t.cats.includes(S.cat));
+  if(!S.bizCats.length) return TRENDS;
+  const mine=TRENDS.filter(t=>t.cats.some(c=>S.bizCats.includes(c)));
+  return mine.length?mine:TRENDS;
+}
+function homeV(){
+  if(S.tab==="drafts") return draftsV();
+  if(S.tab==="you") return youV();
+  const list=trendList();
+  const plats=S.feed?PLAT_ORDER.filter(k=>S.feed.sources[k]?.count).map(k=>PLAT[k][1]):["Instagram Reels","TikTok","YouTube Shorts"];
+  const head = S.cat ? `Trending in ${catName(S.cat).toLowerCase()}` : `Trending for ${esc(bizName())}`;
+  return `
+  <div class="top"><div class="logo">relevnt<span>.</span></div><span class="pill hot"><i class="live"></i>${freshness()}</span></div>
+  <div class="hero"><h1>${head}</h1><p>${list.length} formats rising across ${plats.join(", ").replace(/, ([^,]*)$/," and $1")}. Pick one and we'll show you how it's made.</p></div>
+  <div class="chips"><button class="${!S.cat?"on":""}" data-cat="">For you</button>${CATS.slice(0,5).map(([k,l])=>`<button data-cat="${k}" class="${S.cat===k?"on":""}">${l}</button>`).join("")}</div>
+  <div class="grid">${list.map(t=>{
+    const tot=sum(t.events), vid=previewEmbed(t);
+    return `<button class="tcard" data-trend="${t.id}">
+      <div class="thumb${vid?" has-vid":""}" style="background:${t.bg}">
+        ${vid?`<div class="vid"><iframe src="${esc(vid)}" allow="autoplay; encrypted-media" loading="lazy" tabindex="-1" title="Example of ${esc(t.title)}"></iframe></div><div class="real">Real example</div>`:""}
+        <div class="seg">${t.events.map(e=>`<i style="flex:${e.dur}"><b></b></i>`).join("")}</div>
+        <div class="tag">${t.events.length} beats · ${tot.toFixed(0)}s</div>
+        <div class="bt"></div><div class="rc"></div><div class="shot"></div>
+      </div>
+      <div class="tmeta"><b>${esc(t.title)}</b><div class="up">↑ ${esc(t.growth)}</div><div class="sub" style="display:flex;justify-content:space-between;align-items:center;gap:6px"><span>${esc(fmtUses(t.uses))}</span><span style="display:flex;gap:3px;flex:none">${platBadges(t.platforms)}</span></div></div>
+    </button>`}).join("")}
+  </div>
+  <button class="upload" id="upReel"><div class="ic">${icon("upload",22)}</div><div><b>Break down a Reel you saved</b><span>${S.sample?"Upload any Reel and AI splits it into beats you can film.":"Needs AI access. Open this app on claude.ai to use it."}</span></div></button>
+  ${navHTML()}`;
+}
+
+/* Each trend card plays its own Reel script: beat name, on-screen text and what to film, in time with the progress bars */
+let thumbTimer=0;
+function startThumbs(){
+  clearInterval(thumbTimer);
+  const cards=[...document.querySelectorAll(".tcard[data-trend]")]; if(!cards.length) return;
+  const t0=performance.now();
+  const tick=()=>{
+    if(!cards[0].isConnected){ clearInterval(thumbTimer); return; }
+    const now=(performance.now()-t0)/1000;
+    cards.forEach(c=>{
+      const t=TRENDS.find(x=>x.id===c.dataset.trend); if(!t) return;
+      let tt=now%sum(t.events), i=0;
+      for(;i<t.events.length-1;i++){ if(tt<t.events[i].dur) break; tt-=t.events[i].dur; }
+      const bars=c._bars||(c._bars=[...c.querySelectorAll(".seg b")]);
+      bars.forEach((b,j)=>b.style.width=(j<i?100:j>i?0:Math.min(100,tt/t.events[i].dur*100))+"%");
+      if(c._i===i) return; c._i=i;
+      const e=t.events[i], txt=fill(e.text);
+      c.querySelector(".bt").textContent=`${i+1}. ${TYPES[e.type]||e.type}: ${e.name}`;
+      c.querySelector(".rc").innerHTML=txt?`<span>${esc(txt)}</span>`:"";
+      c.querySelector(".shot").textContent=e.shot;
+    });
+  };
+  tick();
+  if(!matchMedia("(prefers-reduced-motion: reduce)").matches) thumbTimer=setInterval(tick,120);
+}
+
+function navHTML(){
+  return `<div class="nav"><div class="in">${[["trends","trending","Trends"],["drafts","film","My Reels"],["you","store","Business"]].map(([k,i,l])=>`<button data-tab="${k}" class="${S.tab===k?"on":""}">${icon(i,20)}${l}</button>`).join("")}</div></div>`;
+}
+function draftsV(){
+  return `<div class="top"><div class="logo">relevnt<span>.</span></div></div>
+  <div class="hero"><h1>My Reels</h1><p>Drafts keep your text and timing. Clips stay on your phone.</p></div>
+  <div class="row" style="margin-bottom:8px"><div class="stat"><b>${S.made}</b><span>Reels exported</span></div><div class="stat"><b>${S.drafts.filter(d=>!d.exported).length}</b><span>Drafts</span></div><div class="stat"><b>${fmtSaved(S.made*MIN_SAVED_PER_REEL)}</b><span>Est. time saved</span></div></div>
+  <p class="note" style="margin:0 0 16px">Time saved is an estimate of about ${MIN_SAVED_PER_REEL} minutes per exported Reel: finding a trend, planning the shots and editing by hand.</p>
+  ${S.drafts.length?S.drafts.map(d=>`<button class="draft" data-draft="${d.id}"><div class="ic" style="background:${d.bg||TRENDS.find(t=>t.id===d.source)?.bg||"#bbb"}">${icon(d.exported?"check":"film",22)}</div><div style="flex:1"><b>${esc(d.title)}</b><span>${d.events.length} beats · ${new Date(d.id).toLocaleDateString()}<span class="badge ${d.exported?"ex":"dr"}">${d.exported?"Exported":"Draft"}</span>${d.sample?`<span class="badge dr">Sample</span>`:""}</span></div><span style="color:var(--muted)">${icon("chev")}</span></button>`).join(""):
+   `<div class="empty">${icon("film",40)}No Reels yet. Pick a trend to start one.<button class="ghost" id="addSamples">Add sample Reels</button></div>`}
+  ${navHTML()}`;
+}
+function youV(){
+  return `<div class="top"><div class="logo">relevnt<span>.</span></div></div>
+  <div class="hero"><h1>Your business</h1><p>We use this to pick formats and write your on-screen text.</p></div>
+  <div class="field"><label for="biz">Business name</label><input type="text" id="biz" value="${esc(S.biz)}" placeholder="e.g. Crumb & Co. Bakery"></div>
+  <div class="field"><label>Categories (pick every one that fits)</label><div class="grid" style="gap:8px">${CATS.map(([k,l])=>{const on=S.bizCats.includes(k);return `<button class="pill" aria-pressed="${on}" style="justify-content:space-between;padding:12px;font-size:15px;${on?"background:var(--ink);color:#fff":""}" data-bizcat="${k}">${l}${on?icon("check",16):""}</button>`}).join("")}</div></div>
+  <div class="field"><label>About</label><div class="tip">${icon("info")}<div>${S.sample?"AI features are on: Reel breakdown and caption writing.":"AI features switch on when this app runs on claude.ai."}</div></div></div>
+  <button class="ghost" id="reset" style="margin-top:14px;color:var(--muted)">Replay onboarding</button>
+  ${navHTML()}`;
+}
+
+/* Example videos: real sources from the feed, an embedded player when self-hosted,
+   and always a "find more" row that opens each platform's own search for this format. */
+/* Embeds are blocked inside claude.ai artifacts; they work once the app is hosted on its own site (GitHub Pages, Vercel, Netlify, localhost). */
+const CAN_EMBED = !/claude|anthropic|claudeusercontent/.test(location.hostname) && location.protocol.startsWith("http");
+function tiktokId(u){ const m=String(u).match(/video\/(\d{8,})/); return m?m[1]:null; }
+function previewEmbed(t){
+  if(!CAN_EMBED) return "";
+  const src=(t.sources||[]).filter(s=>s.url).sort((a,b)=>(b.views||0)-(a.views||0));
+  const yt=src.find(s=>s.platform==="youtube"&&ytId(s.url));
+  if(yt){ const id=ytId(yt.url); return `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&controls=0&modestbranding=1&playsinline=1&rel=0`; }
+  const tt=src.find(s=>s.platform==="tiktok"&&tiktokId(s.url));
+  if(tt) return `https://www.tiktok.com/player/v1/${tiktokId(tt.url)}?autoplay=1&muted=1&loop=1&controls=0&progress_bar=0&play_button=0&volume_control=0&fullscreen_button=0&timestamp=0&music_info=0&description=0&rel=0&native_context_menu=0&closed_caption=0`;
+  return "";
+}
+function ytId(u){ const m=String(u).match(/(?:shorts\/|v=|youtu\.be\/)([\w-]{11})/); return m?m[1]:null; }
+function examplesHTML(p){
+  const real=(p.sources||[]).filter(s=>s.url);
+  const q=encodeURIComponent(p.query||p.title);
+  const yt=real.find(s=>s.platform==="youtube"&&ytId(s.url));
+  const embed = CAN_EMBED&&yt ? `<div style="aspect-ratio:9/16;max-height:46vh;margin:0 auto 10px;border-radius:18px;overflow:hidden;background:#000"><iframe src="https://www.youtube.com/embed/${ytId(yt.url)}?rel=0&playsinline=1" style="width:100%;height:100%;border:0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>` : "";
+  const list = real.slice(0,3).map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener" style="display:flex;gap:10px;align-items:center;background:#fff;border-radius:12px;padding:9px 11px;margin-bottom:6px;text-decoration:none;color:inherit;font-size:14px">${platBadges([s.platform])}<span style="flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">${esc(s.caption||s.url)}</span>${s.views?`<span style="color:var(--muted);font-size:12.5px">${s.views>=1e6?(s.views/1e6).toFixed(1)+"M":s.views>=1e3?Math.round(s.views/1e3)+"k":s.views}</span>`:"<span style='color:var(--muted);font-size:12.5px'>Watch ↗</span>"}</a>`).join("");
+  const links={
+      instagram:`https://www.instagram.com/explore/search/keyword/?q=${q}`,
+      tiktok:`https://www.tiktok.com/search/video?q=${q}`,
+      youtube:`https://www.youtube.com/results?search_query=${q}+%23shorts&sp=EgIYAQ%253D%253D`};
+  const find = `<div class="row">${PLAT_ORDER.map(k=>`<a href="${links[k]}" target="_blank" rel="noopener" style="flex:1;display:flex;gap:6px;align-items:center;justify-content:center;background:#fff;border-radius:12px;padding:10px 6px;text-decoration:none;color:inherit;font-size:13px;font-weight:600">${platBadges([k])}${PLAT[k][1].split(" ")[0]}</a>`).join("")}</div>`;
+  return `<div class="field" style="margin:0 0 16px"><label>${real.length?`Spotted on ${PLAT_ORDER.filter(x=>(p.platforms||[]).includes(x)).map(x=>PLAT[x][1]).join(" · ")}`:"Example videos"}</label>${embed}${list}
+    <div style="font-size:13px;color:var(--muted);margin:${real.length?"6px":"0"} 0 6px">${real.length?"More like this":"See real examples of this format"}</div>${find}</div>`;
+}
+
+function tlHTML(evs){
+  const tot=sum(evs);
+  return `<div class="tl">${evs.map(e=>`<div style="flex:${e.dur};background:${TCOL[e.type]||TCOL.process}">${e.dur/tot>.14?esc(TYPES[e.type]||e.type):""}</div>`).join("")}</div>
+  <div class="tlx"><span>0s</span><span>${tot.toFixed(1)}s</span></div>`;
+}
+
+function breakdownV(){
+  const p=S.proj;
+  return `
+  <div class="top"><button class="back" data-go="home">${icon("left")} Trends</button><span class="pill">${p.events.length} beats · ${sum(p.events).toFixed(1)}s</span></div>
+  <div class="hero"><span class="pill" style="background:#e7ecff;color:var(--accent2)">${icon("sparkles",14)} AI breakdown</span><h1>${esc(p.title)}</h1></div>
+  <div class="story"><canvas id="story" width="360" height="640"></canvas><div class="lbl" id="storyLbl">Storyboard preview</div></div>
+  ${p.why?`<div class="why"><b>Why it works:</b> ${esc(p.why)}</div>`:""}
+  ${examplesHTML(p)}
+  ${tlHTML(p.events)}
+  ${p.events.map((e,i)=>`
+    <div class="ev"><div class="n" style="background:${TCOL[e.type]||TCOL.process}">${i+1}</div>
+      <div><div class="ty" style="color:${TCOL[e.type]||TCOL.process}">${esc(TYPES[e.type]||e.type)}</div>
+      <h3>${esc(e.name)} <em>${e.dur.toFixed(1)}s</em></h3>
+      <p>${icon("video",16)}<span>${esc(e.shot)}</span></p>
+      ${e.text?`<div class="ost">On screen: “${esc(e.text)}”</div>`:""}</div></div>`).join("")}
+  ${S.sample?`<button class="ghost" id="tailor">${icon("sparkles",16)} Rewrite the on-screen text for ${esc(bizName())}</button>`:""}
+  <div class="bar"><div class="in"><button class="btn pri" id="startFilm">${icon("camera",20)} Start filming</button></div></div>`;
+}
+
+function editV(){
+  const p=S.proj, e=p.events[S.idx], last=S.idx===p.events.length-1;
+  const has = e.clip||e.demo;
+  return `
+  <div class="top"><button class="back" data-go="breakdown">${icon("left")} Breakdown</button><span class="pill">Beat ${S.idx+1} of ${p.events.length}</span></div>
+  <div class="steps">${p.events.map((x,i)=>`<button data-step="${i}" class="${i===S.idx?"on":""} ${(x.clip||x.demo)?"done":""}"><span class="dot"></span>${i+1}. ${esc(x.name)}</button>`).join("")}</div>
+  <div class="stage" id="stage">
+    ${e.url?`<video id="pv" src="${e.url}" playsinline muted loop autoplay></video>`:
+      e.demo?`<canvas id="demoPv" width="360" height="640"></canvas>`:
+      `<div class="ph" style="background:${TCOLHEX[e.type]||"#333"}">${icon("video",44)}<b>${esc(e.name)}</b><span>${esc(e.shot)}</span></div>`}
+    <div class="ovl ${e.pos}" id="ovl">${e.text?`<span>${esc(e.text)}</span>`:""}</div>
+    <div class="timer">${e.dur.toFixed(1)}s</div>
+  </div>
+  <div class="row" style="margin-top:14px">
+    <button class="btn sec sm" style="flex:1" id="cam">${icon("camera",16)} ${has?"Retake":"Film"}</button>
+    <button class="btn sec sm" style="flex:1" id="lib">${icon("image",16)} Library</button>
+    <button class="btn sec sm" style="flex:1;color:var(--accent2)" id="demoClip">${icon("shuffle",16)} Demo</button>
+  </div>
+  ${e.clip && e.clipDur>e.dur+0.05?`<div class="field"><label>Start clip at ${e.off.toFixed(1)}s (clip is ${e.clipDur.toFixed(1)}s, beat uses ${e.dur.toFixed(1)}s)</label>
+    <input type="range" id="off" min="0" max="${(e.clipDur-e.dur).toFixed(2)}" step="0.1" value="${e.off}"></div>`:""}
+  <div class="tip">${icon("video")}<div>${esc(e.shot)}</div></div>
+  <div class="field"><label for="txt">On-screen text</label><input type="text" id="txt" value="${esc(e.text)}" placeholder="Leave blank for no text"></div>
+  <div class="field"><label>Text position</label><div class="seg3">${["top","mid","bot"].map(k=>`<button data-pos="${k}" class="${e.pos===k?"on":""}">${{top:"Top",mid:"Middle",bot:"Bottom"}[k]}</button>`).join("")}</div></div>
+  <div class="field"><label>Beat length: ${e.dur.toFixed(1)}s</label><input type="range" id="dur" min="0.6" max="6" step="0.1" value="${e.dur}"></div>
+  <button class="ghost" id="fillAll" style="color:var(--muted)">${icon("shuffle",16)} Fill every beat with demo footage</button>
+  <div class="bar"><div class="in">
+    ${S.idx>0?`<button class="btn sec" id="prev" aria-label="Previous beat">${icon("left")}</button>`:""}
+    ${last?`<button class="btn pri" id="toExport" ${p.events.some(x=>x.clip||x.demo)?"":"disabled"}>${icon("check")} Export Reel</button>`
+          :`<button class="btn pri" id="next">Next beat ${icon("right")}</button>`}
+  </div></div>`;
+}
+
+function exportV(){
+  return `
+  <div class="top"><button class="back" data-go="edit">${icon("left")} Edit</button><span class="pill">Export</span></div>
+  <div class="hero"><h1>Your Reel</h1><p>${esc(S.proj.title)} · ${sum(S.proj.events).toFixed(1)}s · 1080×1920</p></div>
+  <div class="out" id="out"><div class="row" style="align-items:center;gap:12px"><div class="spin"></div><div>Rendering…</div></div>
+  <div class="prog"><i id="pg"></i></div></div>`;
+}
+
+/* ============ EVENTS ============ */
+function toggleCat(k){ S.bizCats = S.bizCats.includes(k) ? S.bizCats.filter(x=>x!==k) : [...S.bizCats,k]; }
+function bind(){
+  document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
+  document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{S.tab=b.dataset.tab;render()});
+  if(S.view==="onboard"){
+    document.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{S.biz=$("#obBiz")?.value||S.biz;toggleCat(b.dataset.cat);render()});
+    $("#obNext").onclick=()=>{
+      if(S.obStep<2){S.obStep++;render();return}
+      S.biz=$("#obBiz").value; if(!S.biz.trim()) return toast("What's your business called?");
+      if(!S.bizCats.length) S.bizCats=["other"]; S.cat=null; S.view="home";
+      if(!S.seeded && !S.drafts.length) seedSamples();
+      persist(); go("home");
+    };
+  }
+  if(S.view==="home"){
+    document.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{S.cat=b.dataset.cat||null;render()});
+    document.querySelectorAll("[data-trend]").forEach(b=>b.onclick=()=>startProject(TRENDS.find(t=>t.id===b.dataset.trend)));
+    document.querySelectorAll("[data-draft]").forEach(b=>b.onclick=()=>{const d=S.drafts.find(x=>x.id==b.dataset.draft); S.proj={...d,events:d.events.map((e,i)=>({...e,id:i,clip:null,url:null,off:0,clipDur:0}))}; S.idx=0; go("edit");});
+    document.querySelectorAll("[data-bizcat]").forEach(b=>b.onclick=()=>{toggleCat(b.dataset.bizcat);persist();render()});
+    const u=$("#upReel"); if(u) u.onclick=()=>{ if(!S.sample) return toast("AI breakdown needs this app open on claude.ai."); $("#fReel").click(); };
+    const bz=$("#biz"); if(bz){ bz.oninput=ev=>{S.biz=ev.target.value;persist()}; }
+    const r=$("#reset"); if(r) r.onclick=()=>{S.obStep=0;go("onboard")};
+    const as=$("#addSamples"); if(as) as.onclick=()=>{seedSamples();render()};
+    startThumbs();
+  }
+  if(S.view==="breakdown"){
+    $("#startFilm").onclick=()=>go("edit");
+    const t=$("#tailor"); if(t) t.onclick=tailorText;
+    playStory($("#story"),$("#storyLbl"));
+  }
+  if(S.view==="edit"){
+    const e=S.proj.events[S.idx];
+    document.querySelectorAll("[data-step]").forEach(b=>b.onclick=()=>{S.idx=+b.dataset.step;render()});
+    $("#cam").onclick=()=>$("#fCam").click();
+    $("#lib").onclick=()=>$("#fLib").click();
+    $("#demoClip").onclick=()=>{ if(e.url) URL.revokeObjectURL(e.url); e.clip=null;e.url=null;e.demo=true; render(); };
+    $("#fillAll").onclick=()=>{ S.proj.events.forEach(x=>{ if(!x.clip) x.demo=true; }); render(); toast("Demo footage added to every beat"); };
+    $("#txt").oninput=ev=>{e.text=ev.target.value; $("#ovl").innerHTML=e.text?`<span>${esc(e.text)}</span>`:""};
+    document.querySelectorAll("[data-pos]").forEach(b=>b.onclick=()=>{e.pos=b.dataset.pos;render()});
+    $("#dur").oninput=ev=>{e.dur=+ev.target.value; ev.target.previousElementSibling.textContent=`Beat length: ${e.dur.toFixed(1)}s`; $(".timer").textContent=e.dur.toFixed(1)+"s"};
+    const off=$("#off"); if(off) off.oninput=ev=>{e.off=+ev.target.value; const v=$("#pv"); if(v) v.currentTime=e.off; ev.target.previousElementSibling.textContent=`Start clip at ${e.off.toFixed(1)}s (clip is ${e.clipDur.toFixed(1)}s, beat uses ${e.dur.toFixed(1)}s)`};
+    const pv=$("#pv"); if(pv){ pv.currentTime=e.off; pv.ontimeupdate=()=>{ if(pv.currentTime>e.off+e.dur||pv.currentTime<e.off-0.05) pv.currentTime=e.off; }; }
+    const dp=$("#demoPv"); if(dp) playDemo(dp,e);
+    const n=$("#next"); if(n) n.onclick=()=>{S.idx++;render()};
+    const p=$("#prev"); if(p) p.onclick=()=>{S.idx--;render()};
+    const x=$("#toExport"); if(x) x.onclick=()=>{saveDraft(); go("export"); renderReel();};
+  }
+}
+function saveDraft(){
+  const p=S.proj;
+  const d={id:p.id,title:p.title,source:p.source,bg:p.bg,why:p.why,caption:p.caption,exported:!!p.exported,events:p.events.map(e=>({name:e.name,type:e.type,dur:e.dur,shot:e.shot,text:e.text,pos:e.pos,demo:e.demo}))};
+  const i=S.drafts.findIndex(x=>x.id===p.id); if(i>=0) S.drafts[i]=d; else S.drafts.unshift(d);
+  S.drafts=S.drafts.slice(0,20); persist();
+}
+
+async function onClip(file){
+  if(!file) return;
+  const e=S.proj.events[S.idx];
+  if(e.url) URL.revokeObjectURL(e.url);
+  e.clip=file; e.url=URL.createObjectURL(file); e.off=0; e.demo=false;
+  e.clipDur = await new Promise(r=>{const v=document.createElement("video");v.preload="metadata";v.muted=true;v.onloadedmetadata=()=>r(isFinite(v.duration)?v.duration:e.dur);v.onerror=()=>r(e.dur);v.src=e.url;});
+  render();
+  if(S.idx<S.proj.events.length-1) toast(`Beat ${S.idx+1} done`);
+}
+$("#fCam").onchange=ev=>{onClip(ev.target.files[0]);ev.target.value=""};
+$("#fLib").onchange=ev=>{onClip(ev.target.files[0]);ev.target.value=""};
+$("#fReel").onchange=ev=>{const f=ev.target.files[0];ev.target.value="";if(f) analyzeReel(f)};
+
+/* ============ DEMO FOOTAGE (synthetic, drawn live) ============ */
+function hexRGB(h){return [parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]}
+function drawDemoFrame(g,e,t,W,H,seed){
+  seed=seed||0;
+  const [r,gg,b]=hexRGB(TCOLHEX[e.type]||"#555555");
+  const grad=g.createLinearGradient(0,0,W,H);
+  grad.addColorStop(0,`rgb(${r},${gg},${b})`); grad.addColorStop(1,`rgb(${Math.max(0,r-90)},${Math.max(0,gg-60)},${Math.min(255,b+40)})`);
+  g.fillStyle=grad; g.fillRect(0,0,W,H);
+  g.save(); g.translate(Math.sin(t*0.9+seed)*W*0.03, Math.cos(t*0.7+seed)*H*0.02);
+  for(let i=0;i<6;i++){
+    const x=W*(0.15+0.7*((Math.sin(seed*3+i*1.7)+1)/2)) + Math.sin(t*0.6+i)*W*0.06;
+    const y=H*(0.15+0.7*((Math.cos(seed*2+i*2.3)+1)/2)) + Math.cos(t*0.5+i)*H*0.05;
+    const rr=W*(0.08+0.12*((Math.sin(i*5+seed)+1)/2));
+    g.fillStyle=`rgba(255,255,255,${0.10+0.08*i/6})`; g.beginPath(); g.arc(x,y,rr,0,Math.PI*2); g.fill();
+  }
+  g.restore();
+  g.fillStyle="rgba(255,255,255,.92)"; g.textAlign="center"; g.textBaseline="middle";
+  g.font=`800 ${W*0.085}px "Bricolage Grotesque", Inter, sans-serif`; g.fillText(e.name,W/2,H*0.52);
+  g.font=`600 ${W*0.042}px Inter, sans-serif`; g.fillStyle="rgba(255,255,255,.7)"; g.fillText("Demo footage",W/2,H*0.58);
+  const vg=g.createRadialGradient(W/2,H/2,H*0.3,W/2,H/2,H*0.8); vg.addColorStop(0,"rgba(0,0,0,0)"); vg.addColorStop(1,"rgba(0,0,0,.35)"); g.fillStyle=vg; g.fillRect(0,0,W,H);
+}
+let demoRAF=0;
+function playDemo(cv,e){
+  cancelAnimationFrame(demoRAF); const g=cv.getContext("2d"), t0=performance.now();
+  const tick=()=>{ if(!cv.isConnected) return; drawDemoFrame(g,e,(performance.now()-t0)/1000,cv.width,cv.height,e.id*7); demoRAF=requestAnimationFrame(tick); }; tick();
+}
+
+/* ============ STORYBOARD PREVIEW ============ */
+let storyRAF=0;
+function stopStory(){ cancelAnimationFrame(storyRAF); cancelAnimationFrame(demoRAF); clearInterval(thumbTimer); }
+function playStory(cv,lbl){
+  if(!cv) return; const g=cv.getContext("2d"), W=cv.width,H=cv.height, evs=S.proj.events, tot=sum(evs), t0=performance.now();
+  const tick=()=>{
+    if(!cv.isConnected) return;
+    const t=((performance.now()-t0)/1000)%tot; let acc=0, e=evs[0], local=t;
+    for(const x of evs){ if(t<acc+x.dur){e=x;local=t-acc;break} acc+=x.dur; }
+    drawDemoFrame(g,e,t,W,H,e.id*7); drawText(g,e,W,H);
+    let px=10; const gap=4, w=(W-20-gap*(evs.length-1));
+    evs.forEach(x=>{ const sw=w*x.dur/tot; g.fillStyle="rgba(255,255,255,.35)"; roundRect(g,px,H-16,sw,5,3); g.fill();
+      const f = x===e? local/x.dur : (acc>0 && evs.indexOf(x)<evs.indexOf(e))?1:0;
+      if(f>0){ g.fillStyle="#fff"; roundRect(g,px,H-16,sw*f,5,3); g.fill(); } px+=sw+gap; });
+    lbl.textContent=`${evs.indexOf(e)+1}. ${e.name} · ${TYPES[e.type]}`;
+    storyRAF=requestAnimationFrame(tick);
+  }; tick();
+}
+
+/* ============ AI ============ */
+async function askJSON(prompt, opts={}){
+  const s=S.sample;
+  if(typeof s.json==="function"){ return await s.json(prompt, opts); }
+  const r=await s(prompt, opts); const m=r.text.match(/\{[\s\S]*\}/); return JSON.parse(m?m[0]:r.text);
+}
+function handleAIErr(err){
+  if(err&&err.code==="not_granted"){ S.sample=null; toast("AI access wasn't allowed."); }
+  else if(err&&err.code==="rate_limited") toast("AI is busy, try again in a minute.");
+  else toast("Couldn't reach the AI, try again.");
+}
+const catList = () => S.bizCats.map(catName).join(", ")||"unknown";
+async function tailorText(){
+  const btn=$("#tailor"); btn.textContent="Rewriting…"; btn.disabled=true;
+  const p=S.proj;
+  const prompt=`You write on-screen text for Instagram Reels for small businesses.
+Business: "${bizName()}" (categories: ${catList()}).
+Reel format: "${p.title}".
+Rewrite the short on-screen caption for each beat so it fits this business. Keep each under 8 words, casual, lowercase is fine, emoji optional. Keep empty captions empty unless one clearly helps.
+Beats:
+${p.events.map((e,i)=>`${i+1}. ${e.name} (${e.type}, ${e.dur}s), shot: ${e.shot}. Current text: "${e.text}"`).join("\n")}
+Return JSON only: {"texts":["...", ...]} with exactly ${p.events.length} strings.`;
+  try{
+    const out = await askJSON(prompt);
+    (out.texts||[]).forEach((t,i)=>{ if(p.events[i]&&typeof t==="string") p.events[i].text=t; });
+    render(); toast("Text tailored");
+  }catch(err){ handleAIErr(err); render(); }
+}
+function templateCaption(){
+  const p=S.proj, b=bizName();
+  const hooks={ditl:`A whole morning at ${b} in ${sum(p.events).toFixed(0)} seconds ⏰`,pov:`POV: your first time at ${b} 🤤`,asmr:`The most satisfying part of our day 🫧`,wish:`Things our regulars already know 🤫`,secrets:`Things our regulars already know 🤫`,before:`Before and after, no filter ✨`,q:`You asked, we answered 💬`,reply:`You asked, we answered 💬`};
+  return `${hooks[p.source]||`${p.title} at ${b}`}\n\nCome find us this week, tell us you saw this Reel and we'll look after you.\n\n#smallbusiness #${b.replace(/[^a-z0-9]/gi,"").toLowerCase()} #reels #supportlocal`;
+}
+async function aiCaption(){
+  const p=S.proj;
+  const prompt=`Write an Instagram caption for a small business Reel.
+Business: "${bizName()}" (categories: ${catList()}). Reel format: "${p.title}". Beats: ${p.events.map(e=>e.name+(e.text?` ("${e.text}")`:"")).join(", ")}.
+Caption: 1-2 short lines, warm, a soft call to action to visit, then 4-6 relevant hashtags on a new line. No quotes around it. Return JSON only: {"caption":"..."}`;
+  const out=await askJSON(prompt); return out.caption||templateCaption();
+}
+
+async function analyzeReel(file){
+  const sheet=document.createElement("div"); sheet.className="sheet";
+  sheet.innerHTML=`<div class="box"><h3>Breaking down your Reel</h3><p id="st">Pulling frames…</p><div class="prog"><i id="apg"></i></div></div>`;
+  $("#phone").appendChild(sheet);
+  const st=sheet.querySelector("#st"), pg=sheet.querySelector("#apg");
+  try{
+    const url=URL.createObjectURL(file);
+    const v=document.createElement("video"); v.muted=true; v.playsInline=true; v.preload="auto"; v.src=url;
+    await new Promise((r,j)=>{v.onloadeddata=r; v.onerror=()=>j(new Error("Can't read that video"));});
+    const dur=isFinite(v.duration)?v.duration:15;
+    let maxImg=10; try{const l=await S.sample.limits(); if(l&&typeof l.images==="number") maxImg=Math.max(4,Math.min(12,l.images));}catch(e){}
+    const n=Math.max(4,Math.min(maxImg,Math.round(dur/1.2)));
+    const c=document.createElement("canvas"); c.width=270; c.height=480; const g=c.getContext("2d");
+    const imgs=[], times=[];
+    for(let i=0;i<n;i++){
+      const t=Math.min(dur-0.05,(i+0.5)*dur/n);
+      await new Promise(r=>{v.onseeked=r; v.currentTime=t;});
+      coverDraw(g,v,270,480);
+      imgs.push(await new Promise(r=>c.toBlob(r,"image/jpeg",0.72))); times.push(t.toFixed(1));
+      pg.style.width=(i+1)/n*40+"%";
+    }
+    URL.revokeObjectURL(url);
+    st.textContent="AI is finding the beats…"; pg.style.width="55%";
+    const prompt=`You are the analysis engine of Relevnt, an app that helps small business owners recreate trending Instagram Reels.
+Attached are ${n} frames from a ${dur.toFixed(1)}s Reel, in order, taken at these timestamps (seconds): ${times.join(", ")}.
+Split the Reel into 3-7 beats a non-editor can re-film one at a time. For each beat give:
+- name: 2-4 words
+- type: one of hook, process, reveal, transition, payoff
+- start and end in seconds (beats are back to back and cover 0 to ${dur.toFixed(1)})
+- shot: one sentence telling the business owner exactly what to film and how to hold the camera
+- text: the on-screen caption, rewritten for the business "${bizName()}" (under 8 words, "" if none)
+Also give title (the format's name, under 6 words) and why (one sentence on why this format works).
+Return JSON only: {"title":"","why":"","events":[{"name":"","type":"","start":0,"end":0,"shot":"","text":""}]}`;
+    const out=await askJSON(prompt,{images:imgs, modelTier:"default"});
+    pg.style.width="100%";
+    const evs=(out.events||[]).map(e=>({name:e.name||"Beat",type:TYPES[e.type]?e.type:"process",dur:Math.max(0.6,(+e.end||0)-(+e.start||0)),shot:e.shot||"",text:e.text||""}));
+    if(!evs.length) throw new Error("No beats found");
+    sheet.remove();
+    startProject({title:out.title||"Your uploaded Reel", why:out.why||"", bg:"linear-gradient(160deg,#ff8a5b,#ff5a36)", events:evs});
+  }catch(err){
+    sheet.remove();
+    if(err&&err.code) handleAIErr(err); else toast(err.message||"Couldn't break that Reel down.");
+  }
+}
+
+/* ============ RENDER / EXPORT ============ */
+function coverDraw(g,v,W,H){
+  const vw=v.videoWidth||W, vh=v.videoHeight||H, s=Math.max(W/vw,H/vh), dw=vw*s, dh=vh*s;
+  g.drawImage(v,(W-dw)/2,(H-dh)/2,dw,dh);
+}
+function wrapLines(g,text,maxW){
+  const words=text.split(/\s+/), lines=[]; let cur="";
+  for(const w of words){ const t=cur?cur+" "+w:w; if(g.measureText(t).width>maxW&&cur){lines.push(cur);cur=w}else cur=t; }
+  if(cur) lines.push(cur); return lines;
+}
+function drawText(g,e,W,H){
+  if(!e.text) return;
+  const fs=Math.round(W*0.058); g.font=`800 ${fs}px "Bricolage Grotesque", Inter, sans-serif`; g.textAlign="center"; g.textBaseline="middle";
+  const lines=wrapLines(g,e.text,W*0.78), lh=fs*1.45;
+  const y0 = e.pos==="top"?H*0.14 : e.pos==="mid"?H*0.47-(lines.length-1)*lh/2 : H*0.84-(lines.length-1)*lh;
+  lines.forEach((l,i)=>{
+    const y=y0+i*lh, w=g.measureText(l).width+fs*0.8;
+    g.fillStyle="#fff"; roundRect(g,W/2-w/2,y-lh/2+4,w,lh-8,fs*0.3); g.fill();
+    g.fillStyle="#111"; g.fillText(l,W/2,y+1);
+  });
+}
+function roundRect(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();}
+function drawPlaceholder(g,e,W,H){
+  g.fillStyle="#222"; g.fillRect(0,0,W,H);
+  g.fillStyle="rgba(255,255,255,.6)"; g.textAlign="center"; g.font=`700 ${W*0.05}px Inter, sans-serif`; g.fillText("Not filmed: "+e.name,W/2,H/2);
+}
+function pickMime(){
+  const c=["video/mp4;codecs=avc1","video/mp4","video/webm;codecs=vp9","video/webm;codecs=vp8","video/webm"];
+  for(const m of c){ try{ if(MediaRecorder.isTypeSupported(m)) return m; }catch(e){} } return "";
+}
+
+async function renderReel(){
+  const out=$("#out"), pg=$("#pg");
+  if(typeof MediaRecorder==="undefined"){ out.innerHTML=`<p>This browser can't export video. Try Safari on iOS 14.5+ or Chrome.</p>`; return; }
+  const W=720,H=1280, cv=$("#cv"), g=cv.getContext("2d");
+  const evs=S.proj.events, tot=sum(evs);
+  const vids=await Promise.all(evs.map(e=>new Promise(r=>{
+    if(!e.url) return r(null);
+    const v=document.createElement("video"); v.src=e.url; v.muted=true; v.playsInline=true; v.preload="auto";
+    v.onloadeddata=()=>r(v); v.onerror=()=>r(null);
+  })));
+  const mime=pickMime(), stream=cv.captureStream(30);
+  const rec=new MediaRecorder(stream, mime?{mimeType:mime,videoBitsPerSecond:6e6}:{videoBitsPerSecond:6e6});
+  const chunks=[]; rec.ondataavailable=ev=>{if(ev.data.size) chunks.push(ev.data)};
+  const done=new Promise(r=>rec.onstop=r);
+  const frame=(e,v,t)=>{ if(v) coverDraw(g,v,W,H); else if(e.demo) drawDemoFrame(g,e,t,W,H,e.id*7); else drawPlaceholder(g,e,W,H); drawText(g,e,W,H); };
+  frame(evs[0],vids[0],0);
+  rec.start(250);
+  let elapsedBefore=0;
+  for(let i=0;i<evs.length;i++){
+    const e=evs[i], v=vids[i];
+    if(v){ await new Promise(r=>{v.onseeked=r; v.currentTime=e.off||0;}); try{ await v.play(); }catch(err){} }
+    const t0=performance.now();
+    await new Promise(r=>{
+      const tick=()=>{
+        const el=(performance.now()-t0)/1000;
+        frame(e,v,elapsedBefore+el);
+        pg.style.width=Math.min(100,(elapsedBefore+el)/tot*100)+"%";
+        if(el>=e.dur) return r();
+        requestAnimationFrame(tick);
+      }; tick();
+    });
+    if(v) v.pause();
+    elapsedBefore+=e.dur;
+  }
+  rec.stop(); await done;
+  const type=rec.mimeType||mime||"video/webm", ext=type.includes("mp4")?"mp4":"webm";
+  const blob=new Blob(chunks,{type}), url=URL.createObjectURL(blob);
+  const fname=`relevnt-${S.proj.title.toLowerCase().replace(/[^a-z0-9]+/g,"-").slice(0,30)}.${ext}`;
+  if(!S.proj.exported){ S.made++; S.proj.exported=true; }
+  persist();
+  if(!S.proj.caption) S.proj.caption=templateCaption();
+  out.innerHTML=`<video src="${url}" controls playsinline autoplay muted loop></video>
+    <div class="capbox"><div class="h"><b>Caption</b>${S.sample?`<button class="ghost" id="aiCap" style="padding:0">${icon("sparkles",16)} Rewrite with AI</button>`:""}</div>
+      <textarea id="capTxt">${esc(S.proj.caption)}</textarea>
+      <div class="row" style="margin-top:8px"><button class="btn sec sm" id="copyCap" style="flex:1">${icon("copy",16)} Copy caption</button></div></div>
+    <div class="note">Add the trending audio from Instagram's music library when you post. That keeps it licensed and counts toward the trend.</div>
+    ${evs.some(x=>x.demo)?`<div class="note">Some beats use demo footage.</div>`:""}`;
+  const bar=document.createElement("div"); bar.className="bar";
+  bar.innerHTML=`<div class="in"><button class="btn sec" id="again">${icon("edit")} Edit</button><button class="btn sec" id="home2" aria-label="My Reels">${icon("home")}</button><button class="btn pri" id="save">${icon("download")} Save video</button></div>`;
+  $("#app").appendChild(bar);
+  $("#again").onclick=()=>go("edit");
+  $("#home2").onclick=()=>{S.tab="drafts";go("home")};
+  $("#capTxt").oninput=ev=>{S.proj.caption=ev.target.value;saveDraft()};
+  $("#copyCap").onclick=async()=>{ try{ await navigator.clipboard.writeText($("#capTxt").value); toast("Caption copied"); }catch(e){ toast("Select the text and copy it."); } };
+  const ac=$("#aiCap"); if(ac) ac.onclick=async()=>{ ac.textContent="Writing…"; try{ S.proj.caption=await aiCaption(); $("#capTxt").value=S.proj.caption; saveDraft(); }catch(err){handleAIErr(err)} ac.innerHTML=`${icon("sparkles",16)} Rewrite with AI`; };
+  $("#save").onclick=async()=>{
+    if(S.downloads){ try{ await S.downloads.save({filename:fname,data:blob}); toast("Saved"); }catch(err){ toast("Save was cancelled."); } }
+    else toast("Saving needs this app open on claude.ai. Long-press the video to save it instead.",3500);
+  };
+  saveDraft();
+}
+
+render();
+</script>
+</body>
+</html>

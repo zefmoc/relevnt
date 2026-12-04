@@ -1,0 +1,520 @@
+{
+  "updatedAt": "2026-11-30T04:29:27.705Z",
+  "region": "US",
+  "clustering": "keyword-fallback",
+  "sources": {
+    "youtube": {
+      "live": true,
+      "count": 150
+    },
+    "tiktok": {
+      "live": false,
+      "count": 28
+    },
+    "instagram": {
+      "live": false,
+      "count": 22
+    }
+  },
+  "itemCount": 200,
+  "trends": [
+    {
+      "id": "pov",
+      "title": "POV: you finally tried it",
+      "emoji": "🤤",
+      "query": "POV you finally tried",
+      "bg": "linear-gradient(160deg,#ff8a5b,#ff3d6e)",
+      "why": "Point-of-view framing puts the viewer in the customer's seat.",
+      "cats": [
+        "food",
+        "retail",
+        "other"
+      ],
+      "growth": "+250% this week",
+      "uses": "3654.5k views sampled",
+      "platforms": [
+        "tiktok",
+        "instagram",
+        "youtube"
+      ],
+      "velocity": 5.72,
+      "sources": [
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/shorts/iNxFg8A0IHk",
+          "caption": "POV: Você é de exatas e vai na academia #professora #escola #exatas #academia #shorts",
+          "views": 1250638
+        }
+      ],
+      "events": [
+        {
+          "name": "Walk up",
+          "type": "hook",
+          "dur": 2,
+          "shot": "Film from chest height walking toward the door.",
+          "text": "POV: you finally tried {biz}"
+        },
+        {
+          "name": "The order",
+          "type": "process",
+          "dur": 2,
+          "shot": "A hand points at the menu or display.",
+          "text": "\"one of everything pls\""
+        },
+        {
+          "name": "Handoff",
+          "type": "transition",
+          "dur": 1.6,
+          "shot": "The item is passed toward the lens.",
+          "text": ""
+        },
+        {
+          "name": "First try",
+          "type": "reveal",
+          "dur": 2.6,
+          "shot": "Close-up of the first bite or use.",
+          "text": "oh. OH."
+        },
+        {
+          "name": "Verdict",
+          "type": "payoff",
+          "dur": 1.8,
+          "shot": "Thumbs up.",
+          "text": "10/10 coming back"
+        }
+      ]
+    },
+    {
+      "id": "ditl",
+      "title": "Day in the life, fast cuts",
+      "emoji": "⏰",
+      "query": "day in the life small business owner",
+      "bg": "linear-gradient(160deg,#ffcf5c,#ff8f3d)",
+      "why": "Quick 2-second cuts keep people watching, and the early start gives it a story.",
+      "cats": [
+        "food",
+        "other",
+        "beauty",
+        "services"
+      ],
+      "growth": "+174% this week",
+      "uses": "926.0k views sampled",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "youtube"
+      ],
+      "velocity": 5.28,
+      "sources": [
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/shorts/7eFhYnEP1DY",
+          "caption": "Ek Dukandaar Ka Din 🏢| Reality of Business | #shorts #kirana #shopkeeper #minivlog",
+          "views": 63086
+        },
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/shorts/gugf47TaJWY",
+          "caption": "✨ 5 Amazing Cleaning Hacks to Make Your Home Sparkle! 🤯🏠 #shorts",
+          "views": 403817
+        }
+      ],
+      "events": [
+        {
+          "name": "Doors unlock",
+          "type": "hook",
+          "dur": 1.6,
+          "shot": "Close-up of keys in the door or lights flicking on.",
+          "text": "5am at {biz} ☕"
+        },
+        {
+          "name": "First task",
+          "type": "process",
+          "dur": 2.2,
+          "shot": "Hands working. Keep the phone still.",
+          "text": "first thing"
+        },
+        {
+          "name": "The rush",
+          "type": "transition",
+          "dur": 2,
+          "shot": "Quick pan across the busy space.",
+          "text": "8am rush"
+        },
+        {
+          "name": "Hero product",
+          "type": "reveal",
+          "dur": 2.4,
+          "shot": "Slow push-in on your best item.",
+          "text": "worth it."
+        },
+        {
+          "name": "Wave goodbye",
+          "type": "payoff",
+          "dur": 1.8,
+          "shot": "Smile and wave at the camera.",
+          "text": "come say hi 👋"
+        }
+      ]
+    },
+    {
+      "id": "asmr",
+      "title": "Satisfying process reveal",
+      "emoji": "🫧",
+      "query": "satisfying process small business",
+      "bg": "linear-gradient(160deg,#7f8cff,#b46cff)",
+      "why": "Satisfying close-ups get replayed, and replays push a Reel to more people.",
+      "cats": [
+        "services",
+        "beauty",
+        "other",
+        "food",
+        "retail"
+      ],
+      "growth": "+95% this week",
+      "uses": "3782.9k views sampled",
+      "platforms": [
+        "youtube",
+        "instagram",
+        "tiktok"
+      ],
+      "velocity": 4.82,
+      "sources": [
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/shorts/ZJYcUxbfakQ",
+          "caption": "ASMR CLEANING FROM RED MINI JELLY BALLS CANDY #asmr #shorts",
+          "views": 1058817
+        },
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/shorts/zhATTa3_Ez8",
+          "caption": "Cleaning the Dirty FIFA U-17 World Cup 2017 Krasava ball⚽️ in India😱",
+          "views": 551087
+        },
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/shorts/R9vhSHO9bq0",
+          "caption": "\"HE HAD $6.40 FOR HIS DAUGHTER'S BIRTHDAY CAKE.\" #redditstories #karma #bakery #shorts",
+          "views": 173659
+        },
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/shorts/UBha6pq_S10",
+          "caption": "ड्राई फ्रूट बिजनेस में पैसा कहाँ है? सच्चाई जानें 🧐 #business #knowledge #shorts",
+          "views": 56205
+        },
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/shorts/bsM_gbj5BwM",
+          "caption": "Made with Love ❤️ Elegant Chocolate Heart Anniversary Cake #Shorts #cake #cakeseries",
+          "views": 167461
+        }
+      ],
+      "events": [
+        {
+          "name": "Flash the end",
+          "type": "hook",
+          "dur": 1,
+          "shot": "One second of the finished product.",
+          "text": "wait for it"
+        },
+        {
+          "name": "Setup",
+          "type": "process",
+          "dur": 2,
+          "shot": "Top-down shot of materials laid out.",
+          "text": ""
+        },
+        {
+          "name": "The satisfying part",
+          "type": "process",
+          "dur": 3,
+          "shot": "Extreme close-up of the key action.",
+          "text": ""
+        },
+        {
+          "name": "Transformation",
+          "type": "transition",
+          "dur": 2,
+          "shot": "Match the angle, cut to finished.",
+          "text": ""
+        },
+        {
+          "name": "Full reveal",
+          "type": "payoff",
+          "dur": 2.2,
+          "shot": "Pull back to show it all.",
+          "text": "made fresh at {biz}"
+        }
+      ]
+    },
+    {
+      "id": "before",
+      "title": "Before → after",
+      "emoji": "✨",
+      "query": "before and after transformation small business",
+      "bg": "linear-gradient(160deg,#33c48d,#1d8a9e)",
+      "why": "The transformation is the payoff, so viewers stay to the end.",
+      "cats": [
+        "services",
+        "fitness",
+        "other",
+        "beauty"
+      ],
+      "growth": "+49% this week",
+      "uses": "8071.3k views sampled",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "youtube"
+      ],
+      "velocity": 4.55,
+      "sources": [
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/shorts/GvIUJo5EEAY",
+          "caption": "Who’s next in line..?👀✨ #haircareroutine #hairwashday #shorts #hairtransformation #greasy",
+          "views": 2399242
+        },
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/shorts/820FOwc_W7k",
+          "caption": "The Results!! ✨🤯✨ #hairwashday #hairtransformation #haircareroutine #shorts",
+          "views": 939250
+        },
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/shorts/HOCXX8_Ssy4",
+          "caption": "Ranking The Best Peekaboo Hair Reveals 😍 #shorts #peekaboohair #hairtransformation",
+          "views": 1145128
+        },
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/shorts/Ngl7SZWBQbQ",
+          "caption": "BRO… WHAT DID THEY JUST DO TO HIS HAIR?! 😭💀 #shorts",
+          "views": 1436205
+        },
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/shorts/9hvkrgwoVJo",
+          "caption": "She Was Worried About Her Haircut… But The Final Look Was Beautiful! 😍✂️",
+          "views": 471113
+        }
+      ],
+      "events": [
+        {
+          "name": "The before",
+          "type": "hook",
+          "dur": 2,
+          "shot": "Hold on the before for two full seconds.",
+          "text": "we were asked to fix this…"
+        },
+        {
+          "name": "Getting to work",
+          "type": "process",
+          "dur": 2.4,
+          "shot": "Hands-on close-ups of the work.",
+          "text": ""
+        },
+        {
+          "name": "The cover",
+          "type": "transition",
+          "dur": 1.2,
+          "shot": "A hand covers the lens.",
+          "text": ""
+        },
+        {
+          "name": "The after",
+          "type": "reveal",
+          "dur": 2.6,
+          "shot": "Same angle as the before.",
+          "text": "…and now"
+        },
+        {
+          "name": "Book it",
+          "type": "payoff",
+          "dur": 1.8,
+          "shot": "Smile at the camera.",
+          "text": "link in bio to book"
+        }
+      ]
+    },
+    {
+      "id": "secrets",
+      "title": "Things customers don't know",
+      "emoji": "🤫",
+      "query": "things customers don't know",
+      "bg": "linear-gradient(160deg,#36c2ff,#2b59ff)",
+      "why": "Insider tips get saved and shared, and it's talking-head with cutaways so it needs little editing.",
+      "cats": [
+        "food",
+        "other",
+        "services"
+      ],
+      "growth": "+45% this week",
+      "uses": "4751.7k views sampled",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "youtube"
+      ],
+      "velocity": 4.53,
+      "sources": [
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/shorts/G7kluXWPrH0",
+          "caption": "This Street Food Business Has a Genius Owner! #shorts",
+          "views": 1331759
+        },
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/shorts/zy_VZiVlSp8",
+          "caption": "₹20,000 Se Business Start? 😱 Madurai Wholesale Market Secrets! #shorts",
+          "views": 33547
+        },
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/shorts/w9vyN36i-m0",
+          "caption": "Grandma's Cake Tasting Exposed! #shorts",
+          "views": 1348369
+        },
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/shorts/PDrGr44DkRc",
+          "caption": "Watercolor Brush cleaning trick #art #drawing #sketch #isketchyou #watercolor #shortsfeed ",
+          "views": 1015679
+        },
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/shorts/iiZhl8X0IhA",
+          "caption": "Don’t worry if you have short - Ponytail claw-clip hair extension #shorts #lifehacks",
+          "views": 360737
+        }
+      ],
+      "events": [
+        {
+          "name": "Lean in",
+          "type": "hook",
+          "dur": 2,
+          "shot": "Lean into the camera like you're telling a secret.",
+          "text": "things {biz} customers don't know 🤫"
+        },
+        {
+          "name": "Secret #1",
+          "type": "reveal",
+          "dur": 2.6,
+          "shot": "Show the first tip.",
+          "text": "1."
+        },
+        {
+          "name": "Secret #2",
+          "type": "reveal",
+          "dur": 2.6,
+          "shot": "Change the angle.",
+          "text": "2."
+        },
+        {
+          "name": "Secret #3",
+          "type": "reveal",
+          "dur": 2.6,
+          "shot": "Best one last.",
+          "text": "3."
+        },
+        {
+          "name": "Call to action",
+          "type": "payoff",
+          "dur": 1.8,
+          "shot": "Wink or point at the camera.",
+          "text": "you didn't hear it from me"
+        }
+      ]
+    },
+    {
+      "id": "reply",
+      "title": "Answering your comments",
+      "emoji": "💬",
+      "query": "replying to comments small business",
+      "bg": "linear-gradient(160deg,#ff6ea8,#8a5cf6)",
+      "why": "Replying to a real comment feels like a conversation, and comments drive reach.",
+      "cats": [
+        "other",
+        "food",
+        "retail",
+        "fitness",
+        "services",
+        "beauty"
+      ],
+      "growth": "+35% this week",
+      "uses": "9051.3k views sampled",
+      "platforms": [
+        "tiktok",
+        "youtube",
+        "instagram"
+      ],
+      "velocity": 4.47,
+      "sources": [
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/shorts/IqvKjJ_veJY",
+          "caption": "#shorts #bts #shortvideo #shortsfeed #bread #bakery #restaurant #facts #youtubeshorts #vir",
+          "views": 137519
+        },
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/shorts/SGH7uFpw9zs",
+          "caption": "Comment \"CLUCK\" for the link 🐔 #shorts",
+          "views": 2285918
+        },
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/shorts/QHwHwQ0Fjks",
+          "caption": "Comment \"CLUCK\" for the link 🐔 #shorts",
+          "views": 1112825
+        },
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/shorts/5z7p1jh7G0s",
+          "caption": "फेयरी गाउन पहनकर बैंक्वेट की सफाई करनी पड़ी! 😂😭 | Wedding Comedy #Shorts",
+          "views": 1278671
+        },
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/shorts/snGLDPqbwOE",
+          "caption": "Ranking the Best Hair Moments Ever! ✨ (pt.15) #shorts #hair #hairstyle",
+          "views": 892363
+        }
+      ],
+      "events": [
+        {
+          "name": "Read the comment",
+          "type": "hook",
+          "dur": 2.2,
+          "shot": "Show the comment on screen and read it.",
+          "text": "\"is it really worth it?\""
+        },
+        {
+          "name": "Honest answer",
+          "type": "process",
+          "dur": 3,
+          "shot": "Talk to camera, one take.",
+          "text": "ok, fair question"
+        },
+        {
+          "name": "Show the proof",
+          "type": "reveal",
+          "dur": 2.4,
+          "shot": "Cut to the product or process.",
+          "text": ""
+        },
+        {
+          "name": "Mic drop",
+          "type": "payoff",
+          "dur": 1.6,
+          "shot": "Shrug, wink, or stop talking.",
+          "text": "come find out"
+        }
+      ]
+    }
+  ]
+}
