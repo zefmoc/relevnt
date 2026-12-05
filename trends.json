@@ -52,6 +52,20 @@
           "caption": "POV trying a Korean bakery",
           "views": 1400,
           "pick": true
+        },
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/shorts/pulWmQGpb38",
+          "caption": "POV: trying a hidden family-owned Mexican bakery",
+          "views": 34572,
+          "pick": true
+        },
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/shorts/-nBiBGu6o8k",
+          "caption": "POV: first stroopwafel at Amsterdam's oldest bakery",
+          "views": 18809,
+          "pick": true
         }
       ],
       "events": [
@@ -210,6 +224,20 @@
           "caption": "Purple & gold floral cake decorating",
           "views": 25000,
           "pick": true
+        },
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/shorts/dzoyjlpsqNc",
+          "caption": "Seven-minute sourdough score (Muscle Momma Sourdough)",
+          "views": 6774183,
+          "pick": true
+        },
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/shorts/7-zkw1za588",
+          "caption": "How to score sourdough bread (Keep it Sweet Kitchen)",
+          "views": 626459,
+          "pick": true
         }
       ],
       "events": [
@@ -285,6 +313,13 @@
           "caption": "The most incredible hair transformation",
           "views": 11000,
           "pick": true
+        },
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/shorts/4xraDW7VRfo",
+          "caption": "Stove grease-removal transformation (Kate's Clean Company)",
+          "views": 2647,
+          "pick": true
         }
       ],
       "events": [
@@ -348,16 +383,30 @@
       "sources": [
         {
           "platform": "youtube",
-          "url": "https://www.youtube.com/shorts/RiIdn2p6N2Y",
-          "caption": "5 things I can live without ever hearing in my bakery again",
-          "views": 5200,
+          "url": "https://www.youtube.com/shorts/nXXySu-gSI4",
+          "caption": "10 best baking tips from a bakery owner (Brooki Bakehouse)",
+          "views": 1333689,
           "pick": true
         },
         {
           "platform": "youtube",
-          "url": "https://www.youtube.com/shorts/KhGDcKdhIjM",
-          "caption": "6 baking secrets chefs never tell you",
-          "views": 1300,
+          "url": "https://www.youtube.com/shorts/aF5Xdm4vlVc",
+          "caption": "Hair stylist secrets they don't want you to know",
+          "views": 57158,
+          "pick": true
+        },
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/shorts/lE6Tbx3S63s",
+          "caption": "5 restaurant secrets they don't want you to know",
+          "views": 2233,
+          "pick": true
+        },
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/shorts/VAw9l9AqCUE",
+          "caption": "Baristas have a secret language you don't know about",
+          "views": 924,
           "pick": true
         }
       ],
@@ -436,6 +485,13 @@
           "caption": "Reply to a comment: our bakery family (Le Marais Bakery)",
           "views": 988,
           "pick": true
+        },
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/shorts/DMksNyNJT3Y",
+          "caption": "We got a 1 star review (Montmorency Bakehouse)",
+          "views": 1523,
+          "pick": true
         }
       ],
       "events": [
@@ -470,5 +526,5 @@
       ]
     }
   ],
-  "examplesCurated": "2026-12-04"
+  "examplesCurated": "2026-12-05"
 }
