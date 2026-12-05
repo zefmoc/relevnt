@@ -125,7 +125,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .prog i{display:block;height:100%;background:var(--accent);width:0;transition:width .2s}
 .spin{width:22px;height:22px;border:3px solid rgba(255,255,255,.15);border-top-color:var(--accent);border-radius:50%;animation:sp .8s linear infinite;flex:none}
 @keyframes sp{to{transform:rotate(360deg)}}
-.thumb .vid{position:absolute;inset:0;z-index:1;background:#000;pointer-events:none}
+.thumb .vid{position:absolute;inset:0;z-index:1;background:#000;pointer-events:none} /* the whole card opens the trend; YouTube only catches some taps, so it gets none */
 .thumb .vid iframe{position:absolute;top:50%;left:50%;width:100%;height:178%;transform:translate(-50%,-50%);border:0}
 .thumb.has-vid .rc,.thumb.has-vid .shot,.thumb.has-vid .bt,.thumb.has-vid .seg{display:none}
 .toast{position:absolute;left:50%;bottom:96px;transform:translateX(-50%);background:var(--raise);color:var(--ink);padding:10px 16px;border-radius:12px;font-size:14px;z-index:30;max-width:90%;text-align:center}
@@ -191,6 +191,13 @@ html:not(.framed) .toast,html:not(.framed) .sheet{position:fixed}
 .story{position:relative;aspect-ratio:9/16;max-height:48vh;margin:0 auto 14px;border-radius:22px;overflow:hidden}
 .story canvas{width:100%;height:100%;display:block}
 .story .lbl{position:absolute;left:10px;top:10px;background:rgba(0,0,0,.5);color:#fff;font-size:12px;font-weight:700;padding:4px 9px;border-radius:99px}
+/* phone snapshot (desktop frame only): a button outside the phone saves just the screen as a JPG */
+.snapbtn{position:fixed;top:14px;right:14px;z-index:60;display:flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:99px;background:var(--accent);color:var(--on);font-weight:700;font-size:14px;box-shadow:0 6px 20px rgba(143,208,255,.25)}
+.snapbtn:disabled{opacity:.6;cursor:progress}
+html:not(.framed) .snapbtn{display:none}
+.snapping .snapbtn{visibility:hidden}
+.snapping .phone{border-radius:0!important}
+.snapping .phone::before{content:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <script>
@@ -206,6 +213,7 @@ html:not(.framed) .toast,html:not(.framed) .sheet{position:fixed}
 </head>
 <body>
 <div class="frame"><div class="phone" id="phone"><div class="scroll" id="app"></div></div></div>
+<button class="snapbtn" id="snapBtn" type="button" title="Save just the phone screen as a JPG">Snapshot</button>
 <input type="file" id="fCam" accept="video/*" capture="environment" class="hide">
 <input type="file" id="fLib" accept="video/*" class="hide">
 <input type="file" id="fReel" accept="video/*" class="hide">
@@ -421,7 +429,22 @@ function homeV(){
 
 /* Each trend card plays its own Reel script: beat name, on-screen text and what to film, in time with the progress bars */
 let thumbTimer=0;
+/* Card previews talk to YouTube over postMessage: loop at the end (state 0), and resume when the browser paused them (state 2),
+   since the card takes every tap and YouTube's own play button can't be pressed. Replaces loop+playlist, which added ◀ ▶ arrows. */
+function ytCmd(f,func,args=[]){ try{ f.contentWindow.postMessage(JSON.stringify({event:"command",func,args}),"*"); }catch(e){} }
+function ytLoop(f){ const hi=()=>{ try{ f.contentWindow.postMessage(JSON.stringify({event:"listening",id:"rv",channel:"widget"}),"*"); }catch(e){} }; f.addEventListener("load",()=>{ hi(); setTimeout(hi,1000); }); }
+addEventListener("message",ev=>{
+  if(!/youtube/.test(ev.origin)) return; let d; try{ d=typeof ev.data==="string"?JSON.parse(ev.data):ev.data; }catch(e){ return; }
+  const st = d.event==="onStateChange" ? d.info : d.event==="infoDelivery"&&d.info ? d.info.playerState : undefined;
+  if(st===undefined) return;
+  const f=[...document.querySelectorAll(".thumb .vid iframe")].find(x=>x.contentWindow===ev.source); if(!f) return;
+  f._st=st;
+  if(st===0){ ytCmd(f,"seekTo",[0,true]); ytCmd(f,"playVideo"); setTimeout(()=>{ if(f.isConnected&&f._st!==1) f.src=f.src; },2000); } // fallback: reload autoplays muted
+  else if(st===2&&!document.hidden) ytCmd(f,"playVideo");
+});
+document.addEventListener("visibilitychange",()=>{ if(!document.hidden) document.querySelectorAll(".thumb .vid iframe").forEach(f=>ytCmd(f,"playVideo")); });
 function startThumbs(){
+  document.querySelectorAll(".thumb .vid iframe").forEach(f=>{ if(!f._loop){ f._loop=1; ytLoop(f); } });
   clearInterval(thumbTimer);
   const cards=[...document.querySelectorAll(".tcard[data-trend]")]; if(!cards.length) return;
   const t0=performance.now();
@@ -475,7 +498,7 @@ function previewEmbed(t){
   if(!CAN_EMBED) return "";
   const src=(t.sources||[]).filter(s=>s.url).sort((a,b)=>(b.pick?1:0)-(a.pick?1:0)); // hand-picked examples first, in the order listed
   const yt=src.find(s=>s.platform==="youtube"&&ytId(s.url));
-  if(yt){ const id=ytId(yt.url); return `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&controls=0&modestbranding=1&playsinline=1&rel=0`; }
+  if(yt){ const id=ytId(yt.url); return `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&controls=0&modestbranding=1&playsinline=1&rel=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`; } // looped by ytLoop(), not loop+playlist (that adds ◀ ▶ arrows)
   const tt=src.find(s=>s.platform==="tiktok"&&tiktokId(s.url));
   if(tt) return `https://www.tiktok.com/player/v1/${tiktokId(tt.url)}?autoplay=1&muted=1&loop=1&controls=0&progress_bar=0&play_button=0&volume_control=0&fullscreen_button=0&timestamp=0&music_info=0&description=0&rel=0&native_context_menu=0&closed_caption=0`;
   return "";
@@ -917,6 +940,101 @@ async function renderReel(){
   };
   saveDraft();
 }
+
+
+/* ============ PHONE SNAPSHOT: save just the phone screen as a JPG ============
+   Two ways to get the pixels, picked per screen:
+   - Tab capture (hosted site, screen has embedded Reels): the browser asks to share this tab once, we grab one frame
+     and crop it to the phone. Only way to include YouTube / TikTok / Instagram players, which pages can't read.
+   - DOM render (everywhere else, incl. claude.ai): html-to-image redraws #phone at 3x (iPhone 15 Pro: 1179 x 2556). */
+const SNAP_Q=0.92;
+let snapLib=null, snapFonts=null;
+function loadSnapLib(){
+  if(window.htmlToImage) return Promise.resolve(window.htmlToImage);
+  return snapLib||(snapLib=new Promise((ok,no)=>{ const sc=document.createElement("script"); sc.src="vendor/html-to-image.js"; sc.onload=()=>ok(window.htmlToImage); sc.onerror=()=>{snapLib=null;no(new Error("lib"))}; document.head.appendChild(sc); }));
+}
+const nextFrame=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+/* The clone always renders at scroll 0, so slide in-flow content by the scroll amount instead (looks identical), then put it back */
+function freezeScroll(root){
+  const undo=[];
+  [root,...root.querySelectorAll("*")].forEach(el=>{
+    const st=el.scrollTop, sl=el.scrollLeft; if(!st&&!sl) return;
+    const kids=[...el.children].filter(k=>!/absolute|fixed|sticky/.test(getComputedStyle(k).position));
+    kids.forEach(k=>{ undo.push([k,k.style.translate]); k.style.translate=`${-sl}px ${-st}px`; });
+    el.scrollTop=0; el.scrollLeft=0; undo.push(()=>{ el.scrollTop=st; el.scrollLeft=sl; });
+  });
+  return ()=>undo.reverse().forEach(u=>typeof u==="function"?u():(u[0].style.translate=u[1]));
+}
+/* Videos (camera, picked clips): paint the current frame onto a canvas on top, since the clone can't copy a live video */
+function freezeVideos(root){
+  const undo=[];
+  root.querySelectorAll("video").forEach(v=>{
+    if(!v.videoWidth||!v.offsetParent) return;
+    const cs=getComputedStyle(v), w=v.offsetWidth, h=v.offsetHeight, c=document.createElement("canvas");
+    c.width=w*2; c.height=h*2;
+    Object.assign(c.style,{position:"absolute",left:v.offsetLeft+"px",top:v.offsetTop+"px",width:w+"px",height:h+"px",borderRadius:cs.borderRadius,zIndex:cs.zIndex==="auto"?"0":cs.zIndex,pointerEvents:"none"});
+    const g=c.getContext("2d"), fit=cs.objectFit, sc=fit==="cover"?Math.max(w/v.videoWidth,h/v.videoHeight):fit==="fill"?0:Math.min(w/v.videoWidth,h/v.videoHeight);
+    const dw=sc?v.videoWidth*sc:w, dh=sc?v.videoHeight*sc:h;
+    g.scale(2,2); if(/^matrix\(-/.test(cs.transform)){ g.translate(w,0); g.scale(-1,1); } // mirrored selfie camera
+    try{ g.drawImage(v,(w-dw)/2,(h-dh)/2,dw,dh); }catch(e){ return; }
+    v.offsetParent.appendChild(c); const vis=v.style.visibility; v.style.visibility="hidden";
+    undo.push(()=>{ c.remove(); v.style.visibility=vis; });
+  });
+  return ()=>undo.forEach(f=>f());
+}
+async function snapDOM(ph){
+  const lib=await loadSnapLib();
+  if(snapFonts===null){ try{ snapFonts=await lib.getFontEmbedCSS(ph); }catch(e){ snapFonts=""; } } // Google Fonts, fetched once; blocked inside claude.ai (falls back to the system font)
+  const unS=freezeScroll(ph), unV=freezeVideos(ph);
+  const vidCards=[...ph.querySelectorAll(".thumb.has-vid")]; vidCards.forEach(t=>t.classList.remove("has-vid")); // embedded players can't be drawn: show the card's own beat preview instead of a black box
+  try{
+    await nextFrame();
+    return await lib.toCanvas(ph,{pixelRatio:3,width:ph.offsetWidth,height:ph.offsetHeight,backgroundColor:"#121212",fontEmbedCSS:snapFonts||undefined,skipFonts:!snapFonts,
+      filter:n=>!(n.tagName==="VIDEO"||n.tagName==="IFRAME"||n.classList&&n.classList.contains("toast")),
+      style:{transform:"none",boxShadow:"none",borderRadius:"0",margin:"0"}});
+  } finally { vidCards.forEach(t=>t.classList.add("has-vid")); unV(); unS(); }
+}
+async function snapTab(ph){
+  const st=await navigator.mediaDevices.getDisplayMedia({video:{displaySurface:"browser"},audio:false,preferCurrentTab:true,selfBrowserSurface:"include",surfaceSwitching:"exclude"});
+  try{
+    const v=document.createElement("video"); v.muted=true; v.playsInline=true; v.srcObject=st; await v.play();
+    await new Promise(r=>setTimeout(r,700)); // the "sharing this tab" bar can resize the window: let the frame settle
+    const r=ph.getBoundingClientRect(), k=v.videoWidth/innerWidth;
+    if(!k||Math.abs(v.videoHeight/k-innerHeight)>48) throw new Error("other-surface"); // they shared another tab or window
+    const c=document.createElement("canvas"); c.width=Math.round(r.width*k); c.height=Math.round(r.height*k);
+    c.getContext("2d").drawImage(v,r.left*k,r.top*k,r.width*k,r.height*k,0,0,c.width,c.height);
+    return c;
+  } finally { st.getTracks().forEach(t=>t.stop()); }
+}
+async function saveSnap(blob,fname,note=""){
+  if(S.downloads){ try{ await S.downloads.save({filename:fname,data:blob}); toast("Snapshot saved"+note,3200); }catch(err){ toast(err&&err.code==="declined"?"Save was cancelled.":"Couldn't save the snapshot here."); } return; }
+  const url=URL.createObjectURL(blob), a=document.createElement("a"); a.href=url; a.download=fname; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),4000); toast("Snapshot saved to Downloads"+note,3200);
+}
+async function takeSnapshot(){
+  const ph=$("#phone"), btn=$("#snapBtn"); if(!ph||btn.disabled) return;
+  btn.disabled=true; btn.innerHTML=`${icon("camera",18)} Capturing…`;
+  document.querySelectorAll("#phone .toast").forEach(t=>t.remove());
+  const root=document.documentElement; root.classList.add("snapping");
+  let canvas=null, note="";
+  try{
+    const embeds=ph.querySelector("iframe");
+    if(embeds&&navigator.mediaDevices&&navigator.mediaDevices.getDisplayMedia){
+      try{ canvas=await snapTab(ph); }catch(e){ note=" (embedded videos left out)"; }
+    }
+    if(!canvas) canvas=await snapDOM(ph);
+  }catch(e){ console.error(e); }
+  root.classList.remove("snapping");
+  btn.disabled=false; btn.innerHTML=`${icon("camera",18)} Snapshot`;
+  if(!canvas){ toast("Couldn't take a snapshot of this screen."); return; }
+  const blob=await new Promise(r=>canvas.toBlob(r,"image/jpeg",SNAP_Q));
+  if(!blob){ toast("Couldn't take a snapshot of this screen."); return; }
+  const d=new Date(), p=n=>String(n).padStart(2,"0");
+  const screen=S.view==="home"?S.tab:S.view;
+  await saveSnap(blob,`relevnt-${screen}-${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}.jpg`,note);
+}
+$("#snapBtn").innerHTML=`${icon("camera",18)} Snapshot`;
+$("#snapBtn").onclick=takeSnapshot;
 
 render();
 </script>
