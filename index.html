@@ -481,13 +481,23 @@ function previewEmbed(t){
   return "";
 }
 function ytId(u){ const m=String(u).match(/(?:shorts\/|v=|youtu\.be\/)([\w-]{11})/); return m?m[1]:null; }
+function igCode(u){ const m=String(u).match(/instagram\.com\/(?:reel|reels|p)\/([\w-]+)/); return m?m[1]:null; }
+/* One playable URL per source. Instagram's embed adds a header + footer, so its frame is taller than 9:16. */
+function exEmbed(s){
+  if(s.platform==="instagram"&&igCode(s.url)) return {src:`https://www.instagram.com/reel/${igCode(s.url)}/embed/`, ar:"340/640", mh:"none", mw:"340px", mn:"100%"};
+  if(s.platform==="youtube"&&ytId(s.url)) return {src:`https://www.youtube.com/embed/${ytId(s.url)}?rel=0&playsinline=1`, ar:"9/16", mh:"46vh", mw:"none", mn:"0"};
+  return null;
+}
 function examplesHTML(p){
-  const real=(p.sources||[]).filter(s=>s.url);
+  const rank={instagram:0,youtube:1,tiktok:2}; // Instagram Reels first, then the rest in feed order
+  const real=(p.sources||[]).filter(s=>s.url).map((s,i)=>({s,i})).sort((a,b)=>(rank[a.s.platform]??3)-(rank[b.s.platform]??3)||a.i-b.i).map(x=>x.s);
   const q=encodeURIComponent(p.query||p.title);
-  const yt=real.find(s=>s.platform==="youtube"&&ytId(s.url));
-  const embed = CAN_EMBED&&yt ? `<div style="aspect-ratio:9/16;max-height:46vh;margin:0 auto 10px;border-radius:18px;overflow:hidden;background:#000"><iframe id="exPlayer" src="https://www.youtube.com/embed/${ytId(yt.url)}?rel=0&playsinline=1" style="width:100%;height:100%;border:0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>` : "";
-  const list = real.slice(0,4).map(s=>{ const pid=CAN_EMBED&&yt&&s.platform==="youtube"?ytId(s.url):null; /* playable here: tap swaps the player */
-    return `<a href="${esc(s.url)}" target="_blank" rel="noopener"${pid?` data-ex="${pid}"`:""} class="${pid&&pid===ytId(yt?.url)?"exOn":""}" style="display:flex;gap:10px;align-items:center;border-radius:12px;padding:9px 11px;margin-bottom:6px;text-decoration:none;font-size:14px">${platBadges([s.platform])}<span style="flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">${esc(s.caption||s.url)}</span>${s.views?`<span style="color:var(--muted);font-size:12.5px">${s.views>=1e6?(s.views/1e6).toFixed(1)+"M":s.views>=1e3?Math.round(s.views/1e3)+"k":s.views}</span>`:"<span style='color:var(--muted);font-size:12.5px'>Watch ↗</span>"}</a>`;}).join("");
+  const lead=CAN_EMBED?real.find(exEmbed):null, le=lead&&exEmbed(lead);
+  const embed = le ? `<div id="exBox" style="aspect-ratio:${le.ar};max-height:${le.mh};max-width:${le.mw};min-width:${le.mn};margin:0 auto 10px;border-radius:18px;overflow:hidden;background:#000"><iframe id="exPlayer" src="${le.src}" style="width:100%;height:100%;border:0" scrolling="no" allow="autoplay; encrypted-media; picture-in-picture; clipboard-write" allowfullscreen loading="lazy"></iframe></div>` : "";
+  const n=v=>v>=1e6?(v/1e6).toFixed(1)+"M":v>=1e3?Math.round(v/1e3)+"k":v;
+  const list = real.slice(0,5).map(s=>{ const e=CAN_EMBED&&le?exEmbed(s):null; /* playable here: tap swaps the player */
+    const stat = s.views?n(s.views):s.likes?`♥ ${n(s.likes)}`:"Watch ↗";
+    return `<a href="${esc(s.url)}" target="_blank" rel="noopener"${e?` data-ex="${esc(e.src)}" data-ar="${e.ar}" data-mh="${e.mh}" data-mw="${e.mw}" data-mn="${e.mn}"`:""} class="${s===lead?"exOn":""}" style="display:flex;gap:10px;align-items:center;border-radius:12px;padding:9px 11px;margin-bottom:6px;text-decoration:none;font-size:14px">${platBadges([s.platform])}<span style="flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">${esc(s.caption||s.url)}</span><span style="color:var(--muted);font-size:12.5px">${stat}</span></a>`;}).join("");
   const links={
       instagram:`https://www.instagram.com/explore/search/keyword/?q=${q}`,
       tiktok:`https://www.tiktok.com/search/video?q=${q}`,
@@ -593,7 +603,7 @@ function bind(){
   if(S.view==="breakdown"){
     $("#startFilm").onclick=()=>go("edit");
     document.querySelectorAll("[data-ex]").forEach(a=>a.onclick=ev=>{ const f=$("#exPlayer"); if(!f) return; ev.preventDefault();
-      f.src=`https://www.youtube.com/embed/${a.dataset.ex}?rel=0&playsinline=1&autoplay=1`;
+      f.src=a.dataset.ex+(a.dataset.ex.includes("youtube")?"&autoplay=1":""); const bx=$("#exBox"); if(bx) Object.assign(bx.style,{aspectRatio:a.dataset.ar,maxHeight:a.dataset.mh,maxWidth:a.dataset.mw,minWidth:a.dataset.mn});
       document.querySelectorAll("[data-ex]").forEach(x=>x.classList.toggle("exOn",x===a)); });
     const t=$("#tailor"); if(t) t.onclick=tailorText;
     playStory($("#story"),$("#storyLbl"));

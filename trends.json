@@ -40,6 +40,13 @@
       "velocity": 5.72,
       "sources": [
         {
+          "platform": "instagram",
+          "url": "https://www.instagram.com/reel/DgjzrwtBfOy/",
+          "caption": "Montmorency Bakehouse: let's eat a steak & cheese pie",
+          "likes": 580,
+          "pick": true
+        },
+        {
           "platform": "youtube",
           "url": "https://www.youtube.com/shorts/kSrQ5w5xHxA",
           "caption": "POV: You Finally Try This Authentic Mexican Pastry Combo",
@@ -128,6 +135,13 @@
       ],
       "velocity": 5.28,
       "sources": [
+        {
+          "platform": "instagram",
+          "url": "https://www.instagram.com/reel/De0qGpwzAdz/",
+          "caption": "Brooki Bakehouse: a million cookies from a tiny 41sqm bakery",
+          "likes": 14733,
+          "pick": true
+        },
         {
           "platform": "youtube",
           "url": "https://www.youtube.com/shorts/zw3TkzXNS9I",
@@ -246,6 +260,20 @@
       ],
       "velocity": 4.82,
       "sources": [
+        {
+          "platform": "instagram",
+          "url": "https://www.instagram.com/reel/DgGLq9Mz-95/",
+          "caption": "Tartine: freshly baked, perfectly sliced",
+          "likes": 798,
+          "pick": true
+        },
+        {
+          "platform": "instagram",
+          "url": "https://www.instagram.com/reel/DgaydsLNI0c/",
+          "caption": "Magnolia Bakery: handcrafted holiday magic",
+          "likes": 535,
+          "pick": true
+        },
         {
           "platform": "youtube",
           "url": "https://www.youtube.com/shorts/FXMESvqC1Tc",
@@ -451,6 +479,20 @@
       ],
       "velocity": 4.53,
       "sources": [
+        {
+          "platform": "instagram",
+          "url": "https://www.instagram.com/reel/Df37OgWGYch/",
+          "caption": "Montmorency Bakehouse: pls try these underrated faves",
+          "likes": 426,
+          "pick": true
+        },
+        {
+          "platform": "instagram",
+          "url": "https://www.instagram.com/reel/DgEzUSBkUwk/",
+          "caption": "Montmorency Bakehouse: Shaun's advice to aspiring bakers",
+          "likes": 358,
+          "pick": true
+        },
         {
           "platform": "youtube",
           "url": "https://www.youtube.com/shorts/nXXySu-gSI4",
