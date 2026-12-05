@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>Relevnt</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -129,12 +129,28 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .thumb .vid iframe{position:absolute;top:50%;left:50%;width:100%;height:178%;transform:translate(-50%,-50%);border:0}
 .thumb.has-vid .rc,.thumb.has-vid .shot,.thumb.has-vid .bt,.thumb.has-vid .seg{display:none}
 .toast{position:absolute;left:50%;bottom:96px;transform:translateX(-50%);background:var(--raise);color:var(--ink);padding:10px 16px;border-radius:12px;font-size:14px;z-index:30;max-width:90%;text-align:center}
-.out video{width:100%;border-radius:20px;background:#000;aspect-ratio:9/16;max-height:52vh;object-fit:contain}
+.out video{display:block;margin:0 auto;height:52vh;width:auto;max-width:100%;aspect-ratio:9/16;border-radius:20px;background:#000;object-fit:cover}
 .note{font-size:13px;color:var(--muted);margin-top:10px}
 .capbox{margin-top:14px;background:var(--card);border-radius:16px;padding:14px}
 .capbox .h{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
 .capbox .h b{font-family:"Schibsted Grotesk";font-size:16px}
 .capbox textarea{width:100%;border:0;outline:0;background:var(--bg);border-radius:10px;padding:10px;font-size:14.5px;min-height:90px}
+
+/* in-app camera */
+.camui{position:absolute;left:0;right:0;bottom:16px;display:flex;align-items:center;justify-content:center;gap:28px;z-index:3}
+.camui .sm{width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;display:flex;align-items:center;justify-content:center}
+.recbtn{width:68px;height:68px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center}
+.recbtn::after{content:"";width:54px;height:54px;border-radius:50%;background:#ff3b30;transition:all .2s}
+.recbtn.on::after{width:26px;height:26px;border-radius:7px}
+.recbar{position:absolute;left:10px;right:10px;top:6px;height:4px;border-radius:2px;background:rgba(255,255,255,.3);z-index:3;overflow:hidden}
+.recbar i{display:block;height:100%;width:0;background:#fff}
+.count{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:96px;font-weight:800;color:#fff;z-index:3;pointer-events:none;text-shadow:0 4px 20px rgba(0,0,0,.4)}
+.stage video.mirror{transform:scaleX(-1)}
+/* real phone (no frame): respect the notch / home bar */
+html:not(.framed) .phone{min-height:100dvh}
+html:not(.framed) .scroll{padding-top:calc(18px + env(safe-area-inset-top))}
+html:not(.framed) .ob{padding-top:calc(40px + env(safe-area-inset-top))}
+html:not(.framed) .toast,html:not(.framed) .sheet{position:fixed}
 
 /* onboarding: Relevnt's own cream + orange, no gradient */
 .ob{min-height:100%;display:flex;flex-direction:column;padding:40px 24px 32px;background:var(--bg);color:var(--ink);position:absolute;inset:0;overflow-y:auto}
@@ -187,7 +203,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 </head>
 <body>
 <div class="frame"><div class="phone" id="phone"><div class="scroll" id="app"></div></div></div>
-<input type="file" id="fCam" accept="video/*" capture="user" class="hide">
+<input type="file" id="fCam" accept="video/*" capture="environment" class="hide">
 <input type="file" id="fLib" accept="video/*" class="hide">
 <input type="file" id="fReel" accept="video/*" class="hide">
 <canvas id="cv" width="720" height="1280" class="hide"></canvas>
@@ -214,6 +230,8 @@ const IC = {
   msg:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
   info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',
   chev:'<path d="m9 18 6-6-6-6"/>',
+  x:'<path d="M18 6 6 18M6 6l12 12"/>',
+  flip:'<path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 21v-5h5"/>',
   user:'<circle cx="12" cy="8.5" r="4"/><path d="M4.5 21c.6-4 3.6-6.5 7.5-6.5s6.9 2.5 7.5 6.5"/>'
 };
 const icon=(n,s=18)=>`<svg class="ico" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]||""}</svg>`;
@@ -337,7 +355,7 @@ function startProject(src){
     events:src.events.map((e,i)=>({...e, id:i, text:fill(e.text), pos:e.pos||"top", clip:null, url:null, off:0, clipDur:0, demo:false}))};
   S.idx=0; go("breakdown");
 }
-function go(v){ stopStory(); S.view=v; render(); const a=$("#app"); if(a) a.scrollTop=0; }
+function go(v){ stopStory(); closeCam(); S.view=v; render(); const a=$("#app"); if(a) a.scrollTop=0; try{ scrollTo(0,0); }catch(e){} }
 
 /* ============ RENDER ============ */
 function render(){
@@ -507,14 +525,16 @@ function editV(){
   <div class="top"><button class="back" data-go="breakdown">${icon("left")} Breakdown</button><span class="pill">Beat ${S.idx+1} of ${p.events.length}</span></div>
   <div class="steps">${p.events.map((x,i)=>`<button data-step="${i}" class="${i===S.idx?"on":""} ${(x.clip||x.demo)?"done":""}"><span class="dot"></span>${i+1}. ${esc(x.name)}</button>`).join("")}</div>
   <div class="stage" id="stage">
-    ${e.url?`<video id="pv" src="${e.url}" playsinline muted loop autoplay></video>`:
+    ${S.cam?`<video id="live" class="${S.cam.facing==="user"?"mirror":""}" autoplay playsinline muted></video><div class="recbar"><i id="recFill"></i></div><div class="count" id="count"></div>
+      <div class="camui"><button class="sm" id="camClose" aria-label="Close camera">${icon("x",20)}</button><button class="recbtn" id="rec" aria-label="Record this beat"></button><button class="sm" id="camFlip" aria-label="Flip camera">${icon("flip",20)}</button></div>`:
+      e.url?`<video id="pv" src="${e.url}" playsinline muted loop autoplay></video>`:
       e.demo?`<canvas id="demoPv" width="360" height="640"></canvas>`:
       `<div class="ph" style="background:${TCOLHEX[e.type]||"#333"}">${icon("video",44)}<b>${esc(e.name)}</b><span>${esc(e.shot)}</span></div>`}
     <div class="ovl ${e.pos}" id="ovl">${e.text?`<span>${esc(e.text)}</span>`:""}</div>
     <div class="timer">${e.dur.toFixed(1)}s</div>
   </div>
   <div class="row" style="margin-top:14px">
-    <button class="btn sec sm" style="flex:1" id="cam">${icon("camera",16)} ${has?"Retake":"Film"}</button>
+    <button class="btn sec sm" style="flex:1" id="cam">${icon("camera",16)} ${S.cam?"Close":has?"Retake":"Film"}</button>
     <button class="btn sec sm" style="flex:1" id="lib">${icon("image",16)} Library</button>
     <button class="btn sec sm" style="flex:1;color:var(--accent2)" id="demoClip">${icon("shuffle",16)} Demo</button>
   </div>
@@ -574,9 +594,13 @@ function bind(){
   if(S.view==="edit"){
     const e=S.proj.events[S.idx];
     document.querySelectorAll("[data-step]").forEach(b=>b.onclick=()=>{S.idx=+b.dataset.step;render()});
-    $("#cam").onclick=()=>$("#fCam").click();
-    $("#lib").onclick=()=>$("#fLib").click();
-    $("#demoClip").onclick=()=>{ if(e.url) URL.revokeObjectURL(e.url); e.clip=null;e.url=null;e.demo=true; render(); };
+    $("#cam").onclick=()=>{ if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)) return $("#fCam").click(); if(S.cam){ closeCam(); render(); } else openCam("environment"); };
+    $("#lib").onclick=()=>{ closeCam(); $("#fLib").click(); };
+    if(S.cam){ const lv=$("#live"); lv.srcObject=S.cam.stream; try{ lv.play(); }catch(err){}
+      $("#rec").onclick=recordBeat;
+      $("#camFlip").onclick=()=>{ if(!S.cam.rec) openCam(S.cam.facing==="user"?"environment":"user"); };
+      $("#camClose").onclick=()=>{ closeCam(); render(); }; }
+    $("#demoClip").onclick=()=>{ closeCam(); if(e.url) URL.revokeObjectURL(e.url); e.clip=null;e.url=null;e.demo=true; render(); };
     $("#fillAll").onclick=()=>{ S.proj.events.forEach(x=>{ if(!x.clip) x.demo=true; }); render(); toast("Demo footage added to every beat"); };
     $("#txt").oninput=ev=>{e.text=ev.target.value; $("#ovl").innerHTML=e.text?`<span>${esc(e.text)}</span>`:""};
     document.querySelectorAll("[data-pos]").forEach(b=>b.onclick=()=>{e.pos=b.dataset.pos;render()});
@@ -594,6 +618,45 @@ function saveDraft(){
   const d={id:p.id,title:p.title,source:p.source,bg:p.bg,why:p.why,caption:p.caption,exported:!!p.exported,events:p.events.map(e=>({name:e.name,type:e.type,dur:e.dur,shot:e.shot,text:e.text,pos:e.pos,demo:e.demo}))};
   const i=S.drafts.findIndex(x=>x.id===p.id); if(i>=0) S.drafts[i]=d; else S.drafts.unshift(d);
   S.drafts=S.drafts.slice(0,20); persist();
+}
+
+/* ============ IN-APP CAMERA (live preview, 3-2-1, records exactly one beat, then moves to the next) ============ */
+S.cam=null;
+function closeCam(){ if(!S.cam) return; try{ S.cam.stream.getTracks().forEach(t=>t.stop()); }catch(e){} S.cam=null; }
+async function openCam(facing){
+  closeCam();
+  try{
+    const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing,width:{ideal:1080},height:{ideal:1920}},audio:false});
+    if(S.view!=="edit"){ stream.getTracks().forEach(t=>t.stop()); return; }
+    S.cam={stream,facing,rec:false}; render();
+  }catch(err){
+    S.cam=null; render();
+    toast("Camera isn't available here. Use Library, or open the app's own link on your phone.",3800);
+  }
+}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function recordBeat(){
+  const c=S.cam; if(!c||c.rec||typeof MediaRecorder==="undefined") return;
+  c.rec=true; const idx=S.idx, e=S.proj.events[idx];
+  for(const n of [3,2,1]){ const el=$("#count"); if(el) el.textContent=n; await sleep(650); if(S.cam!==c) return; }
+  const cnt=$("#count"); if(cnt) cnt.textContent="";
+  const rb=$("#rec"); if(rb) rb.classList.add("on");
+  const mime=pickMime(), mr=new MediaRecorder(c.stream, mime?{mimeType:mime}:undefined), chunks=[];
+  mr.ondataavailable=ev=>{ if(ev.data.size) chunks.push(ev.data); };
+  const done=new Promise(r=>mr.onstop=r);
+  mr.start(100);
+  const dur=e.dur+0.25, t0=performance.now();
+  await new Promise(r=>{ const tick=()=>{ const el=(performance.now()-t0)/1000;
+    const f=$("#recFill"); if(f) f.style.width=Math.min(100,el/dur*100)+"%";
+    const tm=$(".timer"); if(tm) tm.textContent=Math.max(0,e.dur-el).toFixed(1)+"s";
+    if(el>=dur||S.cam!==c) return r(); requestAnimationFrame(tick); }; tick(); });
+  if(mr.state!=="inactive") mr.stop(); await done; c.rec=false;
+  if(S.cam!==c||!chunks.length) return;
+  if(e.url) URL.revokeObjectURL(e.url);
+  e.clip=new Blob(chunks,{type:mr.mimeType||mime||"video/mp4"}); e.url=URL.createObjectURL(e.clip); e.off=0; e.demo=false; e.clipDur=dur;
+  const last=idx>=S.proj.events.length-1;
+  if(last){ closeCam(); render(); toast("Every beat is filmed. Tap Export Reel."); }
+  else { S.idx=idx+1; render(); toast(`Beat ${idx+1} done. Next: ${S.proj.events[idx+1].name}`); }
 }
 
 async function onClip(file){
@@ -829,7 +892,11 @@ async function renderReel(){
   const ac=$("#aiCap"); if(ac) ac.onclick=async()=>{ ac.textContent="Writing…"; try{ S.proj.caption=await aiCaption(); $("#capTxt").value=S.proj.caption; saveDraft(); }catch(err){handleAIErr(err)} ac.innerHTML=`${icon("sparkles",16)} Rewrite with AI`; };
   $("#save").onclick=async()=>{
     if(S.downloads){ try{ await S.downloads.save({filename:fname,data:blob}); toast("Saved"); }catch(err){ toast("Save was cancelled."); } }
-    else toast("Saving needs this app open on claude.ai. Long-press the video to save it instead.",3500);
+    else {
+      const file=new File([blob],fname,{type});
+      if(navigator.canShare&&navigator.canShare({files:[file]})){ try{ await navigator.share({files:[file]}); }catch(err){} }
+      else { const a=document.createElement("a"); a.href=url; a.download=fname; document.body.appendChild(a); a.click(); a.remove(); toast("Downloading your Reel"); }
+    }
   };
   saveDraft();
 }
