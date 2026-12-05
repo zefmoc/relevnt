@@ -127,7 +127,6 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .thumb .vid{position:absolute;inset:0;z-index:1;background:#000;pointer-events:none}
 .thumb .vid iframe{position:absolute;top:50%;left:50%;width:100%;height:178%;transform:translate(-50%,-50%);border:0}
 .thumb.has-vid .rc,.thumb.has-vid .shot,.thumb.has-vid .bt,.thumb.has-vid .seg{display:none}
-.thumb .real{position:absolute;left:8px;bottom:8px;z-index:2;background:rgba(0,0,0,.5);font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px}
 .toast{position:absolute;left:50%;bottom:96px;transform:translateX(-50%);background:var(--raise);color:var(--ink);padding:10px 16px;border-radius:12px;font-size:14px;z-index:30;max-width:90%;text-align:center}
 .out video{width:100%;border-radius:20px;background:#000;aspect-ratio:9/16;max-height:52vh;object-fit:contain}
 .note{font-size:13px;color:var(--muted);margin-top:10px}
@@ -281,7 +280,6 @@ const TRENDS = [
 ];
 
 /* ============ STATE ============ */
-const MIN_SAVED_PER_REEL = 25; // estimate: finding a trend + planning shots + editing by hand, per Reel
 const S = {view:"onboard", obStep:0, tab:"trends", cat:null, biz:"", bizCats:[], proj:null, idx:0, sample:null, downloads:null, drafts:[], made:0, seeded:false, lastExport:null};
 let saved=null;
 try{
@@ -313,7 +311,6 @@ const fill = t => (t||"").replaceAll("{biz}", bizName());
 const sum = evs => evs.reduce((a,e)=>a+e.dur,0);
 function toast(m,ms=2600){const t=document.createElement("div");t.className="toast";t.textContent=m;$("#phone").appendChild(t);setTimeout(()=>t.remove(),ms)}
 function fmtUses(s){ const m=String(s||"").match(/([\d.]+)\s*k\s+views/i); if(!m) return s||""; const n=parseFloat(m[1])*1e3; return (n>=1e6?(n/1e6).toFixed(1)+"M":Math.round(n/1e3)+"k")+" views analysed"; }
-function fmtSaved(min){ if(!min) return "0 min"; return min<60?min+" min":(Math.round(min/6)/10)+"h"; }
 
 (async()=>{ try{ if(window.claude){ S.sample = await claude.use("sample"); S.downloads = await claude.use("downloads"); render(); } }catch(e){} })();
 
@@ -395,7 +392,7 @@ function homeV(){
     const tot=sum(t.events), vid=previewEmbed(t);
     return `<button class="tcard" data-trend="${t.id}">
       <div class="thumb${vid?" has-vid":""}" style="background:${t.bg}">
-        ${vid?`<div class="vid"><iframe src="${esc(vid)}" allow="autoplay; encrypted-media" loading="lazy" tabindex="-1" title="Example of ${esc(t.title)}"></iframe></div><div class="real">Real example</div>`:""}
+        ${vid?`<div class="vid"><iframe src="${esc(vid)}" allow="autoplay; encrypted-media" loading="lazy" tabindex="-1" title="Example of ${esc(t.title)}"></iframe></div>`:""}
         <div class="seg">${t.events.map(e=>`<i style="flex:${e.dur}"><b></b></i>`).join("")}</div>
         <div class="tag">${t.events.length} beats · ${tot.toFixed(0)}s</div>
         <div class="bt"></div><div class="rc"></div><div class="shot"></div>
@@ -439,8 +436,7 @@ function navHTML(){
 function draftsV(){
   return `<div class="top"><div class="logo">relevnt<span>.</span></div></div>
   <div class="hero"><h1>My Reels</h1><p>Drafts keep your text and timing. Clips stay on your phone.</p></div>
-  <div class="row" style="margin-bottom:8px"><div class="stat"><b>${S.made}</b><span>Reels exported</span></div><div class="stat"><b>${S.drafts.filter(d=>!d.exported).length}</b><span>Drafts</span></div><div class="stat"><b>${fmtSaved(S.made*MIN_SAVED_PER_REEL)}</b><span>Est. time saved</span></div></div>
-  <p class="note" style="margin:0 0 16px">Time saved is an estimate of about ${MIN_SAVED_PER_REEL} minutes per exported Reel: finding a trend, planning the shots and editing by hand.</p>
+  <div class="row" style="margin-bottom:16px"><div class="stat"><b>${S.made}</b><span>Reels exported</span></div><div class="stat"><b>${S.drafts.filter(d=>!d.exported).length}</b><span>Drafts</span></div></div>
   ${S.drafts.length?S.drafts.map(d=>`<button class="draft" data-draft="${d.id}"><div class="ic" style="background:${d.bg||TRENDS.find(t=>t.id===d.source)?.bg||"#bbb"}">${icon(d.exported?"check":"film",22)}</div><div style="flex:1"><b>${esc(d.title)}</b><span>${d.events.length} beats · ${new Date(d.id).toLocaleDateString()}<span class="badge ${d.exported?"ex":"dr"}">${d.exported?"Exported":"Draft"}</span>${d.sample?`<span class="badge dr">Sample</span>`:""}</span></div><span style="color:var(--muted)">${icon("chev")}</span></button>`).join(""):
    `<div class="empty">${icon("film",40)}No Reels yet. Pick a trend to start one.<button class="ghost" id="addSamples">Add sample Reels</button></div>`}
   ${navHTML()}`;
