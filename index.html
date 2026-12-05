@@ -5,19 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>Relevnt</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f6f1ea; --ink:#1d1a17; --muted:#6f675e; --card:#fffdf9; --line:#ece4d8;
-  --accent:#ff5a36; --accent2:#2b59ff; --ok:#1f9d63;
+  --bg:#121212; --ink:#F5F5F5; --muted:#A8A8A8; --card:#1E1E1E; --line:#2E2E2E; --raise:#262626; --on:#0A1B29;
+  --accent:#8FD0FF; --accent2:#8FD0FF; --ok:#2BE38B;
   --hook:#ff5a36; --reveal:#f5a524; --transition:#2b59ff; --payoff:#1f9d63; --process:#8a5cf6;
   --r:18px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{background:#efe8de;color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+html,body{background:#0A0A0A;color:var(--ink);font:16px/1.45 "Schibsted Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 input,textarea,select{font:inherit;color:inherit}
-h1,h2,h3,.disp{font-family:"Bricolage Grotesque",Inter,sans-serif;letter-spacing:-.02em}
+h1,h2,h3,.disp{font-family:"Schibsted Grotesk",sans-serif;letter-spacing:-.02em}
 .ico{flex:none;display:block}
 
 /* phone frame on wide screens: iPhone 15 Pro, 393 x 852 pt, Dynamic Island 126 x 37 */
@@ -25,8 +25,8 @@ h1,h2,h3,.disp{font-family:"Bricolage Grotesque",Inter,sans-serif;letter-spacing
 .phone{width:100%;max-width:393px;background:var(--bg);position:relative;min-height:100vh}
 @media(min-width:640px){
   .frame{padding:28px 16px}
-  .phone{min-height:0;height:852px;max-height:calc(100vh - 56px);border-radius:55px;overflow:hidden;box-shadow:0 40px 90px rgba(40,25,10,.35),0 0 0 10px #171411,0 0 0 12px #3a332d}
-  .phone::before{content:"";position:absolute;top:11px;left:50%;transform:translateX(-50%);width:126px;height:37px;background:#171411;border-radius:20px;z-index:50}
+  .phone{min-height:0;height:852px;max-height:calc(100vh - 56px);border-radius:55px;overflow:hidden;box-shadow:0 40px 90px rgba(40,25,10,.35),0 0 0 10px #000,0 0 0 12px #2a2a2a}
+  .phone::before{content:"";position:absolute;top:11px;left:50%;transform:translateX(-50%);width:126px;height:37px;background:#000;border-radius:20px;z-index:50}
   .scroll{padding-top:59px!important}
   .ob{padding-top:70px!important}
   .bar{position:absolute!important}
@@ -35,16 +35,16 @@ h1,h2,h3,.disp{font-family:"Bricolage Grotesque",Inter,sans-serif;letter-spacing
 .scroll::-webkit-scrollbar{display:none}
 
 .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;gap:8px}
-.logo{font-family:"Bricolage Grotesque";font-weight:800;font-size:26px;letter-spacing:-.04em}
+.logo{font-family:"Schibsted Grotesk";font-weight:800;font-size:26px;letter-spacing:-.04em}
 .logo span{color:var(--accent)}
 .back{display:flex;align-items:center;gap:6px;font-weight:600;color:var(--muted);padding:6px 0}
-.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:5px 11px;border-radius:99px;background:#fff;white-space:nowrap}
-.pill.hot{background:#e3f7ec;color:#137a4a}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:5px 11px;border-radius:99px;background:var(--raise);white-space:nowrap}
+.pill.hot{background:rgba(43,227,139,.13);color:#2BE38B}
 .live{width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
 .chips{display:flex;gap:6px;margin:0 -16px 14px;padding:0 16px;overflow-x:auto;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
-.chips button{flex:none;padding:9px 14px;border-radius:99px;font-size:14px;font-weight:600;background:#fff;color:var(--muted)}
-.chips button.on{background:var(--ink);color:#fff}
+.chips button{flex:none;padding:9px 14px;border-radius:99px;font-size:14px;font-weight:600;background:var(--raise);color:#D0D0D0}
+.chips button.on{background:var(--accent);color:var(--on)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .tcard{background:var(--card);border-radius:var(--r);overflow:hidden;text-align:left;display:flex;flex-direction:column;transition:transform .15s;box-shadow:0 2px 10px rgba(60,40,20,.06)}
 .tcard:active{transform:scale(.97)}
@@ -56,15 +56,15 @@ h1,h2,h3,.disp{font-family:"Bricolage Grotesque",Inter,sans-serif;letter-spacing
 .thumb .tag{position:absolute;top:18px;left:8px;background:rgba(0,0,0,.4);font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px;z-index:2}
 .thumb .bt{position:absolute;top:44px;left:8px;right:8px;font-size:11px;font-weight:600;opacity:.92;z-index:2}
 .thumb .rc{position:absolute;left:8px;right:8px;top:40%;text-align:center;z-index:2}
-.thumb .rc span{display:inline;background:#fff;color:#111;font-weight:800;font-family:"Bricolage Grotesque";font-size:14px;line-height:1.55;padding:2px 6px;border-radius:5px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.thumb .rc span{display:inline;background:#fff;color:#111;font-weight:800;font-family:"Schibsted Grotesk";font-size:14px;line-height:1.55;padding:2px 6px;border-radius:5px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .thumb .shot{position:absolute;left:10px;right:10px;bottom:10px;font-size:11.5px;line-height:1.3;z-index:2;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 1px 4px rgba(0,0,0,.4)}
 .tmeta{padding:10px 12px 12px}
-.tmeta b{display:block;font-family:"Bricolage Grotesque";font-size:16px;line-height:1.2;margin-bottom:4px}
+.tmeta b{display:block;font-family:"Schibsted Grotesk";font-size:16px;line-height:1.2;margin-bottom:4px}
 .tmeta .up{color:var(--ok);font-weight:700;font-size:13px}
 .tmeta .sub{color:var(--muted);font-size:12.5px}
-.upload{margin-top:22px;background:var(--ink);color:#fff;border-radius:var(--r);padding:18px;display:flex;gap:14px;align-items:center;text-align:left;width:100%}
-.upload .ic{width:46px;height:46px;border-radius:14px;background:var(--accent);display:flex;align-items:center;justify-content:center;flex:none}
-.upload b{font-family:"Bricolage Grotesque";font-size:17px;display:block}
+.upload{margin-top:22px;background:var(--card);color:var(--ink);border-radius:var(--r);padding:18px;display:flex;gap:14px;align-items:center;text-align:left;width:100%}
+.upload .ic{width:46px;height:46px;border-radius:14px;background:var(--accent);color:var(--on);display:flex;align-items:center;justify-content:center;flex:none}
+.upload b{font-family:"Schibsted Grotesk";font-size:17px;display:block}
 .upload span{opacity:.75;font-size:14px}
 .hero{margin-bottom:16px}
 .hero h1{font-size:30px;line-height:1.05;margin:6px 0 8px}
@@ -73,47 +73,47 @@ h1,h2,h3,.disp{font-family:"Bricolage Grotesque",Inter,sans-serif;letter-spacing
 .tl div{display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:700;min-width:0;overflow:hidden;white-space:nowrap}
 .tlx{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-bottom:18px}
 .ev{background:var(--card);border-radius:16px;padding:14px;margin-bottom:10px;display:grid;grid-template-columns:34px 1fr;gap:12px}
-.ev .n{width:34px;height:34px;border-radius:11px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-family:"Bricolage Grotesque"}
+.ev .n{width:34px;height:34px;border-radius:11px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-family:"Schibsted Grotesk"}
 .ev h3{font-size:17px;display:flex;justify-content:space-between;gap:8px}
-.ev h3 em{font-style:normal;font-family:Inter;font-size:13px;color:var(--muted);font-weight:500}
+.ev h3 em{font-style:normal;font-family:inherit;font-size:13px;color:var(--muted);font-weight:500}
 .ev .ty{font-size:13px;font-weight:700}
 .ev p{font-size:14.5px;color:var(--muted);margin-top:4px;display:flex;gap:6px}
 .ev p .ico{margin-top:3px}
 .ev .ost{margin-top:8px;font-size:14px;background:var(--bg);border-radius:10px;padding:7px 10px}
-.why{background:#fff1e8;border-radius:16px;padding:14px;margin-bottom:16px;font-size:15px}
-.why b{font-family:"Bricolage Grotesque"}
+.why{background:var(--card);border-radius:16px;padding:14px;margin-bottom:16px;font-size:15px}
+.why b{font-family:"Schibsted Grotesk"}
 .bar{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%);display:flex;justify-content:center;z-index:5}
 .bar .in{max-width:361px;width:100%;display:flex;gap:10px}
 .btn{flex:1;height:54px;border-radius:16px;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center;gap:8px}
-.btn.pri{background:var(--accent);color:#fff;box-shadow:0 6px 20px rgba(255,90,54,.35)}
-.btn.sec{background:#fff;flex:0 0 auto;padding:0 18px}
+.btn.pri{background:var(--accent);color:var(--on);box-shadow:0 6px 20px rgba(143,208,255,.25)}
+.btn.sec{background:var(--raise);flex:0 0 auto;padding:0 18px}
 .btn.sm{height:46px;font-size:14px;border-radius:13px}
 .btn:disabled{opacity:.45}
 .ghost{color:var(--accent2);font-weight:600;font-size:15px;padding:8px 0;display:inline-flex;align-items:center;gap:6px}
 .steps{display:flex;gap:6px;margin:0 -16px 14px;padding:0 16px;overflow-x:auto;scrollbar-width:none}
 .steps::-webkit-scrollbar{display:none}
-.steps button{flex:none;padding:8px 12px;border-radius:99px;font-size:14px;font-weight:600;background:#fff;display:flex;align-items:center;gap:6px}
-.steps button.on{background:var(--ink);color:#fff}
+.steps button{flex:none;padding:8px 12px;border-radius:99px;font-size:14px;font-weight:600;background:var(--raise);display:flex;align-items:center;gap:6px}
+.steps button.on{background:var(--accent);color:var(--on)}
 .steps button .dot{width:7px;height:7px;border-radius:50%;background:var(--line)}
 .steps button.done .dot{background:var(--ok)}
 .stage{position:relative;aspect-ratio:9/16;max-height:52vh;margin:0 auto;border-radius:22px;overflow:hidden;background:#111}
 .stage video,.stage canvas{width:100%;height:100%;object-fit:cover;display:block}
 .stage .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;padding:24px;gap:10px}
-.stage .ph b{font-family:"Bricolage Grotesque";font-size:20px}
+.stage .ph b{font-family:"Schibsted Grotesk";font-size:20px}
 .stage .ph span{opacity:.8;font-size:14.5px}
 .ovl{position:absolute;left:8%;right:8%;text-align:center;pointer-events:none}
-.ovl span{display:inline;background:#fff;color:#111;font-weight:800;font-family:"Bricolage Grotesque";font-size:20px;line-height:1.5;padding:3px 8px;border-radius:6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.ovl span{display:inline;background:#fff;color:#111;font-weight:800;font-family:"Schibsted Grotesk";font-size:20px;line-height:1.5;padding:3px 8px;border-radius:6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .ovl.top{top:12%}.ovl.mid{top:44%}.ovl.bot{bottom:14%}
 .timer{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;font-weight:700;padding:4px 9px;border-radius:99px}
 .field{margin-top:14px}
 .field label{display:block;font-size:14px;font-weight:600;color:var(--muted);margin-bottom:6px}
-.field input[type=text],.field textarea{width:100%;background:#fff;border:0;border-radius:12px;padding:12px 13px;outline:0;font-size:16px}
-.field input:focus,.field textarea:focus{box-shadow:0 0 0 2px var(--ink)}
+.field input[type=text],.field textarea{width:100%;background:var(--raise);border:0;border-radius:12px;padding:12px 13px;outline:0;font-size:16px}
+.field input:focus,.field textarea:focus{box-shadow:0 0 0 2px var(--accent)}
 .row{display:flex;gap:8px}
-.seg3{display:flex;background:#fff;border-radius:12px;padding:3px}
+.seg3{display:flex;background:var(--raise);border-radius:12px;padding:3px}
 .seg3 button{flex:1;padding:8px;border-radius:9px;font-size:14px;font-weight:600;color:var(--muted)}
-.seg3 button.on{background:var(--ink);color:#fff}
-.tip{display:flex;gap:10px;margin-top:12px;font-size:14.5px;background:#fff;border-radius:12px;padding:10px 12px}
+.seg3 button.on{background:var(--accent);color:var(--on)}
+.tip{display:flex;gap:10px;margin-top:12px;font-size:14.5px;background:var(--card);border-radius:12px;padding:10px 12px}
 .tip .ico{margin-top:2px;color:var(--accent)}
 input[type=range]{width:100%;accent-color:var(--accent)}
 .hide{display:none!important}
@@ -123,18 +123,18 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .sheet p{color:var(--muted);font-size:15px}
 .prog{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:16px 0 8px}
 .prog i{display:block;height:100%;background:var(--accent);width:0;transition:width .2s}
-.spin{width:22px;height:22px;border:3px solid rgba(0,0,0,.12);border-top-color:var(--accent);border-radius:50%;animation:sp .8s linear infinite;flex:none}
+.spin{width:22px;height:22px;border:3px solid rgba(255,255,255,.15);border-top-color:var(--accent);border-radius:50%;animation:sp .8s linear infinite;flex:none}
 @keyframes sp{to{transform:rotate(360deg)}}
 .thumb .vid{position:absolute;inset:0;z-index:1;background:#000;pointer-events:none}
 .thumb .vid iframe{position:absolute;top:50%;left:50%;width:100%;height:178%;transform:translate(-50%,-50%);border:0}
 .thumb.has-vid .rc,.thumb.has-vid .shot,.thumb.has-vid .bt,.thumb.has-vid .seg{display:none}
 .thumb .real{position:absolute;left:8px;bottom:8px;z-index:2;background:rgba(0,0,0,.5);font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px}
-.toast{position:absolute;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:30;max-width:90%;text-align:center}
+.toast{position:absolute;left:50%;bottom:96px;transform:translateX(-50%);background:var(--raise);color:var(--ink);padding:10px 16px;border-radius:12px;font-size:14px;z-index:30;max-width:90%;text-align:center}
 .out video{width:100%;border-radius:20px;background:#000;aspect-ratio:9/16;max-height:52vh;object-fit:contain}
 .note{font-size:13px;color:var(--muted);margin-top:10px}
-.capbox{margin-top:14px;background:#fff;border-radius:16px;padding:14px}
+.capbox{margin-top:14px;background:var(--card);border-radius:16px;padding:14px}
 .capbox .h{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
-.capbox .h b{font-family:"Bricolage Grotesque";font-size:16px}
+.capbox .h b{font-family:"Schibsted Grotesk";font-size:16px}
 .capbox textarea{width:100%;border:0;outline:0;background:var(--bg);border-radius:10px;padding:10px;font-size:14.5px;min-height:90px}
 
 /* onboarding: Relevnt's own cream + orange, no gradient */
@@ -146,30 +146,30 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .ob .dots{display:flex;gap:6px;margin-bottom:18px}
 .ob .dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
 .ob .dots i.on{background:var(--accent);width:22px;border-radius:99px}
-.ob .btn{flex:none;width:100%;background:var(--accent);color:#fff;box-shadow:0 6px 20px rgba(255,90,54,.3);border-radius:99px}
-.ob input{width:100%;background:#fff;border:0;outline:0;border-radius:14px;padding:14px;font-size:17px;font-weight:600;margin-bottom:14px}
-.ob input:focus{box-shadow:0 0 0 2px var(--ink)}
+.ob .btn{flex:none;width:100%;background:var(--accent);color:var(--on);box-shadow:0 6px 20px rgba(143,208,255,.22);border-radius:99px}
+.ob input{width:100%;background:var(--raise);border:0;outline:0;border-radius:14px;padding:14px;font-size:17px;font-weight:600;margin-bottom:14px}
+.ob input:focus{box-shadow:0 0 0 2px var(--accent)}
 .ob small{display:block;color:var(--muted);font-size:14px;margin-bottom:8px}
 .cats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:22px}
-.cats button{background:#fff;border-radius:14px;padding:13px 12px;font-weight:600;font-size:15px;text-align:left;display:flex;gap:8px;align-items:center;justify-content:space-between}
-.cats button.on{background:var(--ink);color:#fff}
+.cats button{background:var(--raise);border-radius:14px;padding:13px 12px;font-weight:600;font-size:15px;text-align:left;display:flex;gap:8px;align-items:center;justify-content:space-between}
+.cats button.on{background:var(--accent);color:var(--on)}
 
 /* bottom nav */
 .nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;padding:0 16px calc(10px + env(safe-area-inset-bottom));z-index:5;pointer-events:none}
-.nav .in{pointer-events:auto;display:flex;background:var(--ink);border-radius:20px;padding:6px;width:100%;max-width:361px}
-.nav button{flex:1;color:rgba(255,255,255,.62);padding:9px 0;border-radius:15px;font-size:12px;font-weight:600;display:flex;flex-direction:column;gap:3px;align-items:center}
-.nav button.on{background:var(--accent);color:#fff}
+.nav .in{pointer-events:auto;display:flex;background:var(--raise);border-radius:20px;padding:6px;width:100%;max-width:361px;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.nav button{flex:1;color:var(--muted);padding:9px 0;border-radius:15px;font-size:12px;font-weight:600;display:flex;flex-direction:column;gap:3px;align-items:center}
+.nav button.on{background:var(--accent);color:var(--on)}
 @media(min-width:640px){.nav{position:absolute}}
 
-.draft{background:#fff;border-radius:16px;padding:12px;margin-bottom:10px;display:flex;gap:12px;align-items:center;text-align:left;width:100%}
+.draft{background:var(--card);border-radius:16px;padding:12px;margin-bottom:10px;display:flex;gap:12px;align-items:center;text-align:left;width:100%}
 .draft .ic{width:48px;height:64px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;flex:none}
-.draft b{font-family:"Bricolage Grotesque";display:block;font-size:16px}
+.draft b{font-family:"Schibsted Grotesk";display:block;font-size:16px}
 .draft span{color:var(--muted);font-size:13px}
 .badge{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 7px;border-radius:99px;margin-left:4px}
-.badge.ex{background:#e3f7ec;color:#137a4a}.badge.dr{background:var(--bg);color:var(--muted)}
+.badge.ex{background:rgba(43,227,139,.13);color:#2BE38B}.badge.dr{background:var(--raise);color:var(--muted)}
 .empty{text-align:center;color:var(--muted);padding:40px 20px;display:flex;flex-direction:column;align-items:center;gap:10px}
-.stat{background:#fff;border-radius:16px;padding:14px;flex:1}
-.stat b{font-family:"Bricolage Grotesque";font-size:26px;display:block;line-height:1}
+.stat{background:var(--card);border-radius:16px;padding:14px;flex:1}
+.stat b{font-family:"Schibsted Grotesk";font-size:26px;display:block;line-height:1}
 .stat span{font-size:13px;color:var(--muted)}
 .story{position:relative;aspect-ratio:9/16;max-height:48vh;margin:0 auto 14px;border-radius:22px;overflow:hidden}
 .story canvas{width:100%;height:100%;display:block}
@@ -310,7 +310,7 @@ function fmtSaved(min){ if(!min) return "0 min"; return min<60?min+" min":(Math.
 (async()=>{ try{ if(window.claude){ S.sample = await claude.use("sample"); S.downloads = await claude.use("downloads"); render(); } }catch(e){} })();
 
 /* ============ LIVE FEED (trends.json written by the Trend Radar pipeline) ============ */
-const PLAT = {instagram:["◎","Instagram Reels","#e1306c"],tiktok:["♪","TikTok","#111"],youtube:["▶","YouTube Shorts","#ff0033"]};
+const PLAT = {instagram:["◎","Instagram Reels","#e1306c"],tiktok:["♪","TikTok","#3a3a3a"],youtube:["▶","YouTube Shorts","#ff0033"]};
 const PLAT_ORDER = ["instagram","tiktok","youtube"]; // one fixed order everywhere
 S.feed = null; // {updatedAt, sources, clustering}
 (async()=>{
@@ -348,14 +348,14 @@ function render(){
 /* onboarding illustrations, drawn in Relevnt's own palette */
 const ART = [
   `<svg viewBox="0 0 300 220"><g transform="rotate(-8 70 120)"><rect x="30" y="40" width="80" height="140" rx="14" fill="#2b59ff"/><rect x="42" y="120" width="56" height="10" rx="5" fill="#fff" opacity=".9"/></g>
-   <rect x="110" y="24" width="84" height="150" rx="14" fill="#ff5a36"/><rect x="122" y="110" width="60" height="12" rx="6" fill="#fff"/><rect x="132" y="128" width="40" height="8" rx="4" fill="#fff" opacity=".7"/>
+   <rect x="110" y="24" width="84" height="150" rx="14" fill="#8FD0FF"/><rect x="122" y="110" width="60" height="12" rx="6" fill="#fff"/><rect x="132" y="128" width="40" height="8" rx="4" fill="#fff" opacity=".7"/>
    <g transform="rotate(8 230 120)"><rect x="194" y="40" width="80" height="140" rx="14" fill="#1f9d63"/><rect x="206" y="120" width="56" height="10" rx="5" fill="#fff" opacity=".9"/></g>
-   <polyline points="40 200 110 168 160 182 262 120" fill="none" stroke="#1d1a17" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><polyline points="236 116 264 118 260 146" fill="none" stroke="#1d1a17" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-  `<svg viewBox="0 0 300 220" font-family="Inter,sans-serif" font-weight="700" font-size="14" fill="#fff">
+   <polyline points="40 200 110 168 160 182 262 120" fill="none" stroke="#F5F5F5" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><polyline points="236 116 264 118 260 146" fill="none" stroke="#F5F5F5" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  `<svg viewBox="0 0 300 220" font-family="Schibsted Grotesk,sans-serif" font-weight="700" font-size="14" fill="#fff">
    ${[["Hook","#ff5a36",70],["Process","#8a5cf6",120],["Transition","#2b59ff",100],["Reveal","#f5a524",130],["Payoff","#1f9d63",90]].map(([l,c,w],i)=>`<rect x="${30+i*6}" y="${18+i*38}" width="${w+110}" height="30" rx="10" fill="${c}"/><text x="${44+i*6}" y="${38+i*38}">${l}</text>`).join("")}</svg>`,
-  `<svg viewBox="0 0 300 220"><rect x="60" y="80" width="180" height="120" rx="8" fill="#fffdf9"/><rect x="60" y="80" width="180" height="120" rx="8" fill="none" stroke="#ece4d8" stroke-width="3"/>
+  `<svg viewBox="0 0 300 220"><rect x="60" y="80" width="180" height="120" rx="8" fill="#1E1E1E"/>
    ${[0,1,2,3,4,5].map(i=>`<path d="M${50+i*33.3} 50 h33.3 v34 a16.6 16.6 0 0 1 -33.3 0z" fill="${i%2?"#fff":"#ff5a36"}"/>`).join("")}
-   <rect x="46" y="38" width="208" height="16" rx="6" fill="#1d1a17"/><rect x="128" y="130" width="44" height="70" rx="4" fill="#2b59ff"/><rect x="78" y="118" width="38" height="34" rx="4" fill="#f5a524"/><rect x="184" y="118" width="38" height="34" rx="4" fill="#f5a524"/></svg>`
+   <rect x="46" y="38" width="208" height="16" rx="6" fill="#F5F5F5"/><rect x="128" y="130" width="44" height="70" rx="4" fill="#2b59ff"/><rect x="78" y="118" width="38" height="34" rx="4" fill="#f5a524"/><rect x="184" y="118" width="38" height="34" rx="4" fill="#f5a524"/></svg>`
 ];
 function onboardV(){
   const steps=[
@@ -441,7 +441,7 @@ function youV(){
   return `<div class="top"><div class="logo">relevnt<span>.</span></div></div>
   <div class="hero"><h1>Your business</h1><p>We use this to pick formats and write your on-screen text.</p></div>
   <div class="field"><label for="biz">Business name</label><input type="text" id="biz" value="${esc(S.biz)}" placeholder="e.g. Crumb & Co. Bakery"></div>
-  <div class="field"><label>Categories (pick every one that fits)</label><div class="grid" style="gap:8px">${CATS.map(([k,l])=>{const on=S.bizCats.includes(k);return `<button class="pill" aria-pressed="${on}" style="justify-content:space-between;padding:12px;font-size:15px;${on?"background:var(--ink);color:#fff":""}" data-bizcat="${k}">${l}${on?icon("check",16):""}</button>`}).join("")}</div></div>
+  <div class="field"><label>Categories (pick every one that fits)</label><div class="grid" style="gap:8px">${CATS.map(([k,l])=>{const on=S.bizCats.includes(k);return `<button class="pill" aria-pressed="${on}" style="justify-content:space-between;padding:12px;font-size:15px;${on?"background:var(--accent);color:var(--on)":""}" data-bizcat="${k}">${l}${on?icon("check",16):""}</button>`}).join("")}</div></div>
   <div class="field"><label>About</label><div class="tip">${icon("info")}<div>${S.sample?"AI features are on: Reel breakdown and caption writing.":"AI features switch on when this app runs on claude.ai."}</div></div></div>
   <button class="ghost" id="reset" style="margin-top:14px;color:var(--muted)">Replay onboarding</button>
   ${navHTML()}`;
@@ -467,12 +467,12 @@ function examplesHTML(p){
   const q=encodeURIComponent(p.query||p.title);
   const yt=real.find(s=>s.platform==="youtube"&&ytId(s.url));
   const embed = CAN_EMBED&&yt ? `<div style="aspect-ratio:9/16;max-height:46vh;margin:0 auto 10px;border-radius:18px;overflow:hidden;background:#000"><iframe src="https://www.youtube.com/embed/${ytId(yt.url)}?rel=0&playsinline=1" style="width:100%;height:100%;border:0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>` : "";
-  const list = real.slice(0,3).map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener" style="display:flex;gap:10px;align-items:center;background:#fff;border-radius:12px;padding:9px 11px;margin-bottom:6px;text-decoration:none;color:inherit;font-size:14px">${platBadges([s.platform])}<span style="flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">${esc(s.caption||s.url)}</span>${s.views?`<span style="color:var(--muted);font-size:12.5px">${s.views>=1e6?(s.views/1e6).toFixed(1)+"M":s.views>=1e3?Math.round(s.views/1e3)+"k":s.views}</span>`:"<span style='color:var(--muted);font-size:12.5px'>Watch ↗</span>"}</a>`).join("");
+  const list = real.slice(0,3).map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener" style="display:flex;gap:10px;align-items:center;background:var(--raise);border-radius:12px;padding:9px 11px;margin-bottom:6px;text-decoration:none;color:inherit;font-size:14px">${platBadges([s.platform])}<span style="flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">${esc(s.caption||s.url)}</span>${s.views?`<span style="color:var(--muted);font-size:12.5px">${s.views>=1e6?(s.views/1e6).toFixed(1)+"M":s.views>=1e3?Math.round(s.views/1e3)+"k":s.views}</span>`:"<span style='color:var(--muted);font-size:12.5px'>Watch ↗</span>"}</a>`).join("");
   const links={
       instagram:`https://www.instagram.com/explore/search/keyword/?q=${q}`,
       tiktok:`https://www.tiktok.com/search/video?q=${q}`,
       youtube:`https://www.youtube.com/results?search_query=${q}+%23shorts&sp=EgIYAQ%253D%253D`};
-  const find = `<div class="row">${PLAT_ORDER.map(k=>`<a href="${links[k]}" target="_blank" rel="noopener" style="flex:1;display:flex;gap:6px;align-items:center;justify-content:center;background:#fff;border-radius:12px;padding:10px 6px;text-decoration:none;color:inherit;font-size:13px;font-weight:600">${platBadges([k])}${PLAT[k][1].split(" ")[0]}</a>`).join("")}</div>`;
+  const find = `<div class="row">${PLAT_ORDER.map(k=>`<a href="${links[k]}" target="_blank" rel="noopener" style="flex:1;display:flex;gap:6px;align-items:center;justify-content:center;background:var(--raise);border-radius:12px;padding:10px 6px;text-decoration:none;color:inherit;font-size:13px;font-weight:600">${platBadges([k])}${PLAT[k][1].split(" ")[0]}</a>`).join("")}</div>`;
   return `<div class="field" style="margin:0 0 16px"><label>${real.length?`Spotted on ${PLAT_ORDER.filter(x=>(p.platforms||[]).includes(x)).map(x=>PLAT[x][1]).join(" · ")}`:"Example videos"}</label>${embed}${list}
     <div style="font-size:13px;color:var(--muted);margin:${real.length?"6px":"0"} 0 6px">${real.length?"More like this":"See real examples of this format"}</div>${find}</div>`;
 }
@@ -487,7 +487,7 @@ function breakdownV(){
   const p=S.proj;
   return `
   <div class="top"><button class="back" data-go="home">${icon("left")} Trends</button><span class="pill">${p.events.length} beats · ${sum(p.events).toFixed(1)}s</span></div>
-  <div class="hero"><span class="pill" style="background:#e7ecff;color:var(--accent2)">${icon("sparkles",14)} AI breakdown</span><h1>${esc(p.title)}</h1></div>
+  <div class="hero"><span class="pill" style="background:rgba(143,208,255,.14);color:var(--accent)">${icon("sparkles",14)} AI breakdown</span><h1>${esc(p.title)}</h1></div>
   <div class="story"><canvas id="story" width="360" height="640"></canvas><div class="lbl" id="storyLbl">Storyboard preview</div></div>
   ${p.why?`<div class="why"><b>Why it works:</b> ${esc(p.why)}</div>`:""}
   ${examplesHTML(p)}
@@ -628,8 +628,8 @@ function drawDemoFrame(g,e,t,W,H,seed){
   }
   g.restore();
   g.fillStyle="rgba(255,255,255,.92)"; g.textAlign="center"; g.textBaseline="middle";
-  g.font=`800 ${W*0.085}px "Bricolage Grotesque", Inter, sans-serif`; g.fillText(e.name,W/2,H*0.52);
-  g.font=`600 ${W*0.042}px Inter, sans-serif`; g.fillStyle="rgba(255,255,255,.7)"; g.fillText("Demo footage",W/2,H*0.58);
+  g.font=`800 ${W*0.085}px "Schibsted Grotesk", sans-serif`; g.fillText(e.name,W/2,H*0.52);
+  g.font=`600 ${W*0.042}px "Schibsted Grotesk", sans-serif`; g.fillStyle="rgba(255,255,255,.7)"; g.fillText("Demo footage",W/2,H*0.58);
   const vg=g.createRadialGradient(W/2,H/2,H*0.3,W/2,H/2,H*0.8); vg.addColorStop(0,"rgba(0,0,0,0)"); vg.addColorStop(1,"rgba(0,0,0,.35)"); g.fillStyle=vg; g.fillRect(0,0,W,H);
 }
 let demoRAF=0;
@@ -755,7 +755,7 @@ function wrapLines(g,text,maxW){
 }
 function drawText(g,e,W,H){
   if(!e.text) return;
-  const fs=Math.round(W*0.058); g.font=`800 ${fs}px "Bricolage Grotesque", Inter, sans-serif`; g.textAlign="center"; g.textBaseline="middle";
+  const fs=Math.round(W*0.058); g.font=`800 ${fs}px "Schibsted Grotesk", sans-serif`; g.textAlign="center"; g.textBaseline="middle";
   const lines=wrapLines(g,e.text,W*0.78), lh=fs*1.45;
   const y0 = e.pos==="top"?H*0.14 : e.pos==="mid"?H*0.47-(lines.length-1)*lh/2 : H*0.84-(lines.length-1)*lh;
   lines.forEach((l,i)=>{
@@ -767,7 +767,7 @@ function drawText(g,e,W,H){
 function roundRect(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();}
 function drawPlaceholder(g,e,W,H){
   g.fillStyle="#222"; g.fillRect(0,0,W,H);
-  g.fillStyle="rgba(255,255,255,.6)"; g.textAlign="center"; g.font=`700 ${W*0.05}px Inter, sans-serif`; g.fillText("Not filmed: "+e.name,W/2,H/2);
+  g.fillStyle="rgba(255,255,255,.6)"; g.textAlign="center"; g.font=`700 ${W*0.05}px "Schibsted Grotesk", sans-serif`; g.fillText("Not filmed: "+e.name,W/2,H/2);
 }
 function pickMime(){
   const c=["video/mp4;codecs=avc1","video/mp4","video/webm;codecs=vp9","video/webm;codecs=vp8","video/webm"];
