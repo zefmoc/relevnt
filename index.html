@@ -23,14 +23,13 @@ h1,h2,h3,.disp{font-family:"Schibsted Grotesk",sans-serif;letter-spacing:-.02em}
 /* phone frame on wide screens: iPhone 15 Pro, 393 x 852 pt, Dynamic Island 126 x 37 */
 .frame{min-height:100vh;display:flex;align-items:center;justify-content:center}
 .phone{width:100%;max-width:393px;background:var(--bg);position:relative;min-height:100vh}
-@media(min-width:640px){
-  .frame{padding:28px 16px}
-  .phone{min-height:0;height:852px;max-height:calc(100vh - 56px);border-radius:55px;overflow:hidden;box-shadow:0 40px 90px rgba(40,25,10,.35),0 0 0 10px #000,0 0 0 12px #2a2a2a}
-  .phone::before{content:"";position:absolute;top:11px;left:50%;transform:translateX(-50%);width:126px;height:37px;background:#000;border-radius:20px;z-index:50}
-  .scroll{padding-top:59px!important}
-  .ob{padding-top:70px!important}
-  .bar{position:absolute!important}
-}
+/* Framed: always a true iPhone 15 Pro (393 x 852), scaled as one piece to fit any window. Only a real phone drops the frame. */
+.framed .frame{position:fixed;inset:0;min-height:0;overflow:hidden}
+.framed .phone{flex:none;width:393px;max-width:none;height:852px;min-height:0;border-radius:55px;overflow:hidden;transform:scale(var(--s,1));transform-origin:center;box-shadow:0 40px 90px rgba(0,0,0,.5),0 0 0 10px #000,0 0 0 12px #2a2a2a}
+.framed .phone::before{content:"";position:absolute;top:11px;left:50%;transform:translateX(-50%);width:126px;height:37px;background:#000;border-radius:20px;z-index:50}
+.framed .scroll{padding-top:59px!important}
+.framed .ob{padding-top:70px!important}
+.framed .bar,.framed .nav{position:absolute!important}
 .scroll{height:100%;overflow-y:auto;padding:18px 16px 120px;scrollbar-width:none}
 .scroll::-webkit-scrollbar{display:none}
 
@@ -159,7 +158,6 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .nav .in{pointer-events:auto;display:flex;background:var(--raise);border-radius:20px;padding:6px;width:100%;max-width:361px;box-shadow:0 12px 30px rgba(0,0,0,.45)}
 .nav button{flex:1;color:var(--muted);padding:9px 0;border-radius:15px;font-size:12px;font-weight:600;display:flex;flex-direction:column;gap:3px;align-items:center}
 .nav button.on{background:var(--accent);color:var(--on)}
-@media(min-width:640px){.nav{position:absolute}}
 
 .draft{background:var(--card);border-radius:16px;padding:12px;margin-bottom:10px;display:flex;gap:12px;align-items:center;text-align:left;width:100%}
 .draft .ic{width:48px;height:64px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;flex:none}
@@ -176,6 +174,16 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .story .lbl{position:absolute;left:10px;top:10px;background:rgba(0,0,0,.5);color:#fff;font-size:12px;font-weight:700;padding:4px 9px;border-radius:99px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script>
+(function(){
+  function fit(){
+    var d=document.documentElement, realPhone=matchMedia("(max-width:500px) and (pointer:coarse)").matches;
+    d.classList.toggle("framed",!realPhone);
+    d.style.setProperty("--s",Math.min(1,(innerHeight-40)/876,(innerWidth-32)/417));
+  }
+  fit(); addEventListener("resize",fit);
+})();
+</script>
 </head>
 <body>
 <div class="frame"><div class="phone" id="phone"><div class="scroll" id="app"></div></div></div>
