@@ -191,7 +191,7 @@ html:not(.framed) .toast,html:not(.framed) .sheet{position:fixed}
 .story{position:relative;aspect-ratio:9/16;max-height:48vh;margin:0 auto 14px;border-radius:22px;overflow:hidden}
 .story canvas{width:100%;height:100%;display:block}
 .story .lbl{position:absolute;left:10px;top:10px;background:rgba(0,0,0,.5);color:#fff;font-size:12px;font-weight:700;padding:4px 9px;border-radius:99px}
-/* phone snapshot (desktop frame only): a button outside the phone saves just the screen as a JPG */
+/* phone snapshot (desktop frame only): a button outside the phone saves the phone, frame included, as a JPG */
 .snapbtn{position:fixed;top:14px;right:14px;z-index:60;display:flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:99px;background:var(--accent);color:var(--on);font-weight:700;font-size:14px;box-shadow:0 6px 20px rgba(143,208,255,.25)}
 .snapbtn:disabled{opacity:.6;cursor:progress}
 html:not(.framed) .snapbtn{display:none}
@@ -213,7 +213,7 @@ html:not(.framed) .snapbtn{display:none}
 </head>
 <body>
 <div class="frame"><div class="phone" id="phone"><div class="scroll" id="app"></div></div></div>
-<button class="snapbtn" id="snapBtn" type="button" title="Save just the phone screen as a JPG">Snapshot</button>
+<button class="snapbtn" id="snapBtn" type="button" title="Save the phone as a JPG">Snapshot</button>
 <input type="file" id="fCam" accept="video/*" capture="environment" class="hide">
 <input type="file" id="fLib" accept="video/*" class="hide">
 <input type="file" id="fReel" accept="video/*" class="hide">
@@ -942,11 +942,12 @@ async function renderReel(){
 }
 
 
-/* ============ PHONE SNAPSHOT: save just the phone screen as a JPG ============
+/* ============ PHONE SNAPSHOT: save the phone (screen + iPhone frame) as a JPG ============
    Two ways to get the pixels, picked per screen:
    - Tab capture (hosted site, screen has embedded Reels): the browser asks to share this tab once, we grab one frame
      and crop it to the phone. Only way to include YouTube / TikTok / Instagram players, which pages can't read.
-   - DOM render (everywhere else, incl. claude.ai): html-to-image redraws #phone at 3x (iPhone 15 Pro: 1179 x 2556). */
+   - DOM render (everywhere else, incl. claude.ai): html-to-image redraws #phone at 3x (iPhone 15 Pro: 1179 x 2556).
+   Either way the screen is grabbed flat, then framePhone() draws the iPhone body around it. */
 const SNAP_Q=0.92;
 let snapLib=null, snapFonts=null;
 function loadSnapLib(){
@@ -1006,6 +1007,20 @@ async function snapTab(ph){
     return c;
   } finally { st.getTracks().forEach(t=>t.stop()); }
 }
+/* Put the screen back in the iPhone 15 Pro body the page draws: 10pt black bezel, 2pt grey rim, 55pt corners, Dynamic Island */
+function framePhone(scr){
+  const k=scr.width/393, pad=48*k, rim=12*k, R=55*k, W=scr.width+2*(rim+pad), H=scr.height+2*(rim+pad);
+  const c=document.createElement("canvas"); c.width=Math.round(W); c.height=Math.round(H);
+  const g=c.getContext("2d"), rr=(x,y,w,h,r)=>{ g.beginPath(); g.roundRect(x,y,w,h,r); };
+  g.fillStyle="#0A0A0A"; g.fillRect(0,0,W,H);
+  g.save(); g.shadowColor="rgba(0,0,0,.5)"; g.shadowBlur=90*k; g.shadowOffsetY=40*k;
+  g.fillStyle="#2a2a2a"; rr(pad,pad,W-2*pad,H-2*pad,R+rim); g.fill(); g.restore();
+  g.fillStyle="#000"; rr(pad+2*k,pad+2*k,W-2*pad-4*k,H-2*pad-4*k,R+10*k); g.fill();
+  const x=pad+rim, y=pad+rim;
+  g.save(); rr(x,y,scr.width,scr.height,R); g.clip(); g.drawImage(scr,x,y); g.restore();
+  g.fillStyle="#000"; rr(x+(scr.width-126*k)/2,y+11*k,126*k,37*k,20*k); g.fill();
+  return c;
+}
 async function saveSnap(blob,fname,note=""){
   if(S.downloads){ try{ await S.downloads.save({filename:fname,data:blob}); toast("Snapshot saved"+note,3200); }catch(err){ toast(err&&err.code==="declined"?"Save was cancelled.":"Couldn't save the snapshot here."); } return; }
   const url=URL.createObjectURL(blob), a=document.createElement("a"); a.href=url; a.download=fname; document.body.appendChild(a); a.click(); a.remove();
@@ -1027,6 +1042,7 @@ async function takeSnapshot(){
   root.classList.remove("snapping");
   btn.disabled=false; btn.innerHTML=`${icon("camera",18)} Snapshot`;
   if(!canvas){ toast("Couldn't take a snapshot of this screen."); return; }
+  canvas=framePhone(canvas);
   const blob=await new Promise(r=>canvas.toBlob(r,"image/jpeg",SNAP_Q));
   if(!blob){ toast("Couldn't take a snapshot of this screen."); return; }
   const d=new Date(), p=n=>String(n).padStart(2,"0");
