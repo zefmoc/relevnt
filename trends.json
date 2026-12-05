@@ -79,29 +79,29 @@
         {
           "name": "The order",
           "type": "process",
-          "dur": 2,
+          "dur": 2.5,
           "shot": "A hand points at the menu or display.",
           "text": "\"one of everything pls\""
         },
         {
           "name": "Handoff",
           "type": "transition",
-          "dur": 1.6,
+          "dur": 1.5,
           "shot": "The item is passed toward the lens.",
           "text": ""
         },
         {
           "name": "First try",
           "type": "reveal",
-          "dur": 2.6,
-          "shot": "Close-up of the first bite or use.",
+          "dur": 4,
+          "shot": "Close-up of the first bite or use. Let the reaction play out.",
           "text": "oh. OH."
         },
         {
           "name": "Verdict",
           "type": "payoff",
-          "dur": 1.8,
-          "shot": "Thumbs up.",
+          "dur": 3,
+          "shot": "Thumbs up, or the empty plate.",
           "text": "10/10 coming back"
         }
       ]
@@ -154,35 +154,70 @@
         {
           "name": "Doors unlock",
           "type": "hook",
-          "dur": 1.6,
+          "dur": 1.5,
           "shot": "Close-up of keys in the door or lights flicking on.",
           "text": "5am at {biz} ☕"
         },
         {
+          "name": "Coffee first",
+          "type": "process",
+          "dur": 1.5,
+          "shot": "The first coffee being poured or the machine starting.",
+          "text": ""
+        },
+        {
           "name": "First task",
           "type": "process",
-          "dur": 2.2,
+          "dur": 2,
           "shot": "Hands working. Keep the phone still.",
           "text": "first thing"
         },
         {
+          "name": "Prep montage",
+          "type": "process",
+          "dur": 1.5,
+          "shot": "A different task, a different angle.",
+          "text": ""
+        },
+        {
+          "name": "Out of the oven",
+          "type": "reveal",
+          "dur": 1.5,
+          "shot": "A tray, a finished batch or a shelf being filled.",
+          "text": ""
+        },
+        {
+          "name": "Open sign",
+          "type": "transition",
+          "dur": 1,
+          "shot": "Flip the sign or unlock the front door.",
+          "text": "we're open"
+        },
+        {
           "name": "The rush",
           "type": "transition",
-          "dur": 2,
+          "dur": 1.5,
           "shot": "Quick pan across the busy space.",
           "text": "8am rush"
         },
         {
+          "name": "Customer moment",
+          "type": "process",
+          "dur": 1.5,
+          "shot": "A handoff over the counter. Hands only is fine.",
+          "text": ""
+        },
+        {
           "name": "Hero product",
           "type": "reveal",
-          "dur": 2.4,
+          "dur": 2,
           "shot": "Slow push-in on your best item.",
           "text": "worth it."
         },
         {
           "name": "Wave goodbye",
           "type": "payoff",
-          "dur": 1.8,
+          "dur": 1.5,
           "shot": "Smile and wave at the camera.",
           "text": "come say hi 👋"
         }
@@ -256,23 +291,44 @@
           "text": ""
         },
         {
+          "name": "Step one",
+          "type": "process",
+          "dur": 2.5,
+          "shot": "Close-up of the first step: mixing, cutting, pouring.",
+          "text": ""
+        },
+        {
           "name": "The satisfying part",
           "type": "process",
           "dur": 3,
-          "shot": "Extreme close-up of the key action.",
+          "shot": "Extreme close-up of the key action. Stay steady.",
+          "text": ""
+        },
+        {
+          "name": "Detail work",
+          "type": "process",
+          "dur": 2.5,
+          "shot": "Even closer on the fiddly part: piping, trimming, smoothing.",
+          "text": ""
+        },
+        {
+          "name": "Finishing touch",
+          "type": "process",
+          "dur": 2,
+          "shot": "The last little detail going on.",
           "text": ""
         },
         {
           "name": "Transformation",
           "type": "transition",
-          "dur": 2,
+          "dur": 1.5,
           "shot": "Match the angle, cut to finished.",
           "text": ""
         },
         {
           "name": "Full reveal",
           "type": "payoff",
-          "dur": 2.2,
+          "dur": 2,
           "shot": "Pull back to show it all.",
           "text": "made fresh at {biz}"
         }
@@ -326,35 +382,49 @@
         {
           "name": "The before",
           "type": "hook",
-          "dur": 2,
-          "shot": "Hold on the before for two full seconds.",
+          "dur": 2.5,
+          "shot": "Hold on the before for a full two seconds.",
           "text": "we were asked to fix this…"
         },
         {
           "name": "Getting to work",
           "type": "process",
-          "dur": 2.4,
+          "dur": 2.5,
           "shot": "Hands-on close-ups of the work.",
+          "text": ""
+        },
+        {
+          "name": "Mid-way",
+          "type": "process",
+          "dur": 2,
+          "shot": "Same spot, halfway done. Show the progress.",
+          "text": ""
+        },
+        {
+          "name": "Last details",
+          "type": "process",
+          "dur": 2,
+          "shot": "The finishing work up close.",
           "text": ""
         },
         {
           "name": "The cover",
           "type": "transition",
-          "dur": 1.2,
+          "dur": 1,
           "shot": "A hand covers the lens.",
           "text": ""
         },
         {
           "name": "The after",
           "type": "reveal",
-          "dur": 2.6,
-          "shot": "Same angle as the before.",
+          "dur": 3.5,
+          "shot": "Same angle as the before. Slow reveal.",
           "text": "…and now"
         },
         {
           "name": "Book it",
           "type": "payoff",
-          "dur": 1.8,
+          "dur": 2,
           "shot": "Smile at the camera.",
           "text": "link in bio to book"
         }
@@ -414,35 +484,35 @@
         {
           "name": "Lean in",
           "type": "hook",
-          "dur": 2,
+          "dur": 2.5,
           "shot": "Lean into the camera like you're telling a secret.",
           "text": "things {biz} customers don't know 🤫"
         },
         {
           "name": "Secret #1",
           "type": "reveal",
-          "dur": 2.6,
-          "shot": "Show the first tip.",
+          "dur": 5,
+          "shot": "Say the first tip to camera, then show it.",
           "text": "1."
         },
         {
           "name": "Secret #2",
           "type": "reveal",
-          "dur": 2.6,
-          "shot": "Change the angle.",
+          "dur": 5,
+          "shot": "Change the angle. Say it, then show it.",
           "text": "2."
         },
         {
           "name": "Secret #3",
           "type": "reveal",
-          "dur": 2.6,
+          "dur": 5,
           "shot": "Best one last.",
           "text": "3."
         },
         {
           "name": "Call to action",
           "type": "payoff",
-          "dur": 1.8,
+          "dur": 2.5,
           "shot": "Wink or point at the camera.",
           "text": "you didn't hear it from me"
         }
@@ -498,28 +568,28 @@
         {
           "name": "Read the comment",
           "type": "hook",
-          "dur": 2.2,
-          "shot": "Show the comment on screen and read it.",
+          "dur": 3,
+          "shot": "Show the comment on screen and read it out loud.",
           "text": "\"is it really worth it?\""
         },
         {
           "name": "Honest answer",
           "type": "process",
-          "dur": 3,
-          "shot": "Talk to camera, one take.",
+          "dur": 6,
+          "shot": "Talk to camera, one take. Keep it casual.",
           "text": "ok, fair question"
         },
         {
           "name": "Show the proof",
           "type": "reveal",
-          "dur": 2.4,
-          "shot": "Cut to the product or process.",
+          "dur": 4,
+          "shot": "Cut to the product, the process, or the receipt.",
           "text": ""
         },
         {
           "name": "Mic drop",
           "type": "payoff",
-          "dur": 1.6,
+          "dur": 2,
           "shot": "Shrug, wink, or stop talking.",
           "text": "come find out"
         }
